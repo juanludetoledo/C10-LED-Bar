@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/juanludetoledo/C10-LED-Bar/releases"><b>⬇ Download APK (Releases)</b></a> ·
+  <a href="https://github.com/juanludetoledo/C10-LED-Bar/releases"><b>📦 Releases (firmware installer & guides)</b></a> ·
   <a href="https://github.com/juanludetoledo/C10-LED-Bar/issues"><b>🐞 Report an Issue (GitHub Issues)</b></a> ·
   <a href="https://t.me/juanludetoledo"><b>💬 Telegram</b></a> ·
   <a href="https://www.alibaba.com/x/1lBZ7u1?ck=pdp"><b>🛒 Buy the LED bar</b></a> ·
