@@ -631,6 +631,7 @@ fun C10App(ble: BleController) {
                             Etiq(t("sy_info"))
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                                 Column { Text(t("sy_version"), color = Muted, fontSize = 11.sp); Text(est?.v?.ifEmpty { "-" } ?: "-", color = Txt, fontWeight = FontWeight.ExtraBold) }
+                                Column { Text(t("sy_conn"), color = Muted, fontSize = 11.sp); Text("${est?.cl ?: 0}", color = Txt, fontWeight = FontWeight.ExtraBold) }
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text(t("sy_sensor"), color = Muted, fontSize = 11.sp)
                                     Text(if (est == null) "-" else if (est.m) t("sy_sens_ok") else t("sy_sens_no"), color = Txt, fontWeight = FontWeight.ExtraBold)

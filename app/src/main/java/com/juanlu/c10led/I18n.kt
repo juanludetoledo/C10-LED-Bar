@@ -142,6 +142,7 @@ object I18n {
         "off_turn" to arrayOf("APAGAR Y RECORDAR", "TURN OFF AND REMEMBER", "DESLIGAR E LEMBRAR", "关闭并记住"),
         "sy_info" to arrayOf("Información", "Information", "Informação", "信息"),
         "sy_version" to arrayOf("Versión del sketch", "Sketch version", "Versão do sketch", "固件版本"),
+        "sy_conn" to arrayOf("Conectados a la barra", "Connected to the bar", "Conectados à barra", "已连接灯条"),
         "sy_sensor" to arrayOf("Sensor de movimiento", "Motion sensor", "Sensor de movimento", "运动传感器"),
         "sy_sens_ok" to arrayOf("Detectado", "Detected", "Detetado", "已检测到"),
         "sy_sens_no" to arrayOf("No detectado (luz fija)", "Not detected (fixed light)", "Não detetado (luz fixa)", "未检测到(常亮)"),

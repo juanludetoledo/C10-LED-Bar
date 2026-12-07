@@ -497,7 +497,8 @@ data class EstadoC(
     val pa: Int = 30, val pn: Int = 200, val px: Int = 700, val k: Int = 5, val w: Int = 1, val d: Int = 650, val m: Boolean = false, val o: Boolean = false,
     val h: Int = 0, val b: Boolean = true, val v: String = "", val so: Boolean = false, val sg: Boolean = false,
     val sa: Int = 0, val qw: Int = 0, val qa: Int = 0, val qb: Int = 0, val ax: Int = 0, val ac: Int = 0,
-    val lista: List<Int> = emptyList()
+    val lista: List<Int> = emptyList(),
+    val cl: Int = 0
 ) {
     companion object {
         fun parse(txt: String): EstadoC? {
@@ -514,7 +515,8 @@ data class EstadoC(
                 k = i("k", 5), w = i("w", 1), d = i("d", 650), m = i("m", 0) != 0, o = i("o", 0) != 0,
                 h = i("h", 0), b = i("b", 1) != 0, v = mp["v"] ?: "", so = i("so", 0) != 0, sg = i("sg", 0) != 0,
                 sa = i("as", 0), qw = i("qw", 0), qa = i("qa", 0), qb = i("qb", 0), ax = i("ax", 0), ac = i("ac", 0),
-                lista = (mp["lx"] ?: "").split('.').mapNotNull { it.toIntOrNull() }.filter { it in 1..8 }
+                lista = (mp["lx"] ?: "").split('.').mapNotNull { it.toIntOrNull() }.filter { it in 1..8 },
+                cl = i("cl", 0)
             )
         }
     }
