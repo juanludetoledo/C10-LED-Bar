@@ -61,7 +61,7 @@ import kotlin.math.roundToInt
 /** Tema visual: true = oscuro. Lo fija C10App segun el ajuste (automatico, claro u oscuro). */
 internal var TemaOscuro by mutableStateOf(true)
 internal val Bg get() = if (TemaOscuro) Color(0xFF0B0D10) else Color(0xFFF4F6F9)
-internal val Muted get() = if (TemaOscuro) Color(0xFFE2E8F0) else Color(0xFF5B6678)
+internal val Muted get() = if (TemaOscuro) Color(0xFFF1F5F9) else Color(0xFF243044)
 internal val Acento get() = if (TemaOscuro) Color(0xFF22D3EE) else Color(0xFF0E7490)
 internal val AcentoB get() = if (TemaOscuro) Color(0xFF0891B2) else Color(0xFF155E75)
 internal val TxtAcento = Color.White
@@ -323,7 +323,7 @@ fun C10App(ble: BleController) {
                 }
                 Row(Modifier.fillMaxWidth().padding(bottom = 12.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
                     if (ble.mensaje.isNotEmpty() && !conectado) {
-                        Text(I18n.tm(ble.mensaje), color = Color(0xFFFBBF24), fontSize = 11.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
+                        Text(I18n.tm(ble.mensaje), color = if (TemaOscuro) Color(0xFFFBBF24) else Color(0xFF92400E), fontSize = 11.sp, modifier = Modifier.weight(1f).padding(end = 8.dp))
                     }
                     Row(
                         Modifier.clip(RoundedCornerShape(50)).background(pillFondo).padding(horizontal = 11.dp, vertical = 7.dp),
