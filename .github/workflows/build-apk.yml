@@ -51,8 +51,8 @@ jobs:
           apk=$(find app/build/outputs/apk/release -name "*.apk" ! -name "*unsigned*" | head -1)
           if [ -z "$apk" ]; then echo "::error::No se genero una APK firmada"; exit 1; fi
           mkdir -p dist
-          cp "$apk" "dist/C10-LED-Control-V21-release.apk"
-          echo "APK: dist/C10-LED-Control-V21-release.apk"
+          cp "$apk" "dist/C10-LED-Control-V22-release.apk"
+          echo "APK: dist/C10-LED-Control-V22-release.apk"
 
       - name: Rehacer la version (solo si existe .github/rehacer-version)
         if: hashFiles('.github/rehacer-version') != ''
@@ -67,7 +67,7 @@ jobs:
           make_latest: true
           body_path: .github/release-notes.md
           files: |
-            dist/C10-LED-Control-V21-release.apk
+            dist/C10-LED-Control-V22-release.apk
             installer/LEDBAR_C10_JUANLU_Install.exe
             docs/complete_guide_C10LED_V18_*.pdf
             docs/C10_LED_quickguide_V18_*.pdf

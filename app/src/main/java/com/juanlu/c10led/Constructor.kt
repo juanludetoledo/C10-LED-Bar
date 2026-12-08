@@ -445,7 +445,7 @@ private fun TituloSeccion(num: Int, titulo: String, desc: String) {
 private fun ParteCard(num: Int, color: Color, titulo: String, desc: String, resumen: String, content: @Composable ColumnScope.() -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(top = 10.dp).height(IntrinsicSize.Min).clip(RoundedCornerShape(18.dp))
-            .background(Brush.linearGradient(listOf(Color(0xF7131D2E), Color(0xFA0C121E))))
+            .background(Brush.linearGradient(if (TemaOscuro) listOf(Color(0xF7131D2E), Color(0xFA0C121E)) else listOf(Color(0xFFFFFFFF), Color(0xFFF8FAFC))))
             .border(1.dp, color.copy(alpha = 0.55f), RoundedCornerShape(18.dp))
     ) {
         Box(Modifier.width(6.dp).fillMaxHeight().background(color))

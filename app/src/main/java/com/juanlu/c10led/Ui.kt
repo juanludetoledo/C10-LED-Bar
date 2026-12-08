@@ -10,6 +10,7 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.background
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -57,14 +58,16 @@ import kotlinx.coroutines.launch
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-internal val Bg = Color(0xFF0B0D10)
-internal val Muted = Color(0xFF8A96A8)
-internal val Acento = Color(0xFF22D3EE)
-internal val AcentoB = Color(0xFF0891B2)
+/** Tema visual: true = oscuro. Lo fija C10App segun el ajuste (automatico, claro u oscuro). */
+internal var TemaOscuro by mutableStateOf(true)
+internal val Bg get() = if (TemaOscuro) Color(0xFF0B0D10) else Color(0xFFF4F6F9)
+internal val Muted get() = if (TemaOscuro) Color(0xFF8A96A8) else Color(0xFF5B6678)
+internal val Acento get() = if (TemaOscuro) Color(0xFF22D3EE) else Color(0xFF0E7490)
+internal val AcentoB get() = if (TemaOscuro) Color(0xFF0891B2) else Color(0xFF155E75)
 internal val TxtAcento = Color.White
-internal val Line = Color(0x33A3B4CC)
+internal val Line get() = if (TemaOscuro) Color(0x33A3B4CC) else Color(0x33475569)
 private val Condensada = FontFamily(android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.BOLD))
-internal val Txt = Color(0xFFF4F7FB)
+internal val Txt get() = if (TemaOscuro) Color(0xFFF4F7FB) else Color(0xFF0F172A)
 
 /** PWM de una escala 0..1000 (igual que el sketch: 655 = 0x0650 exacto). */
 private fun pwmDe(v: Int): Int =
@@ -75,6 +78,12 @@ private data class Ajustes(val e: Int, val r: Int, val p: Int, val k: Int, val w
 @Composable
 fun C10App(ble: BleController) {
     val ctx = LocalContext.current
+
+    // Tema: automatico (sigue al movil), claro u oscuro. Se guarda en c10prefs / "tema".
+    val prefsTema = ctx.getSharedPreferences("c10prefs", 0)
+    var modoTema by remember { mutableStateOf(prefsTema.getString("tema", "auto") ?: "auto") }
+    val sistemaOscuro = isSystemInDarkTheme()
+    TemaOscuro = when (modoTema) { "claro" -> false; "oscuro" -> true; else -> sistemaOscuro }
 
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
         if (res.values.all { it }) { ble.conectar(); Auto.programar(ctx.applicationContext) } else ble.mensaje = "m_perm"
@@ -229,22 +238,35 @@ fun C10App(ble: BleController) {
         showOn -> t("p_show")
         else -> t("p_normal")
     }
-    val pillColor = when {
+    val pillColor = if (TemaOscuro) when {
         !conectado -> Color(0xFFCBD5E1)
         apagada -> Color(0xFFFF8790)
         showOn -> Color(0xFFFDE68A)
         else -> Color(0xFF86EFAC)
+    } else when {
+        !conectado -> Color(0xFF475569)
+        apagada -> Color(0xFF9F1239)
+        showOn -> Color(0xFF92400E)
+        else -> Color(0xFF166534)
     }
-    val pillFondo = when {
+    val pillFondo = if (TemaOscuro) when {
         !conectado -> Color(0xFF1F2937)
         apagada -> Color(0xFF3B1720)
         showOn -> Color(0xFF3A2A08)
         else -> Color(0xFF123021)
+    } else when {
+        !conectado -> Color(0xFFE2E8F0)
+        apagada -> Color(0xFFFFE4E6)
+        showOn -> Color(0xFFFEF3C7)
+        else -> Color(0xFFDCFCE7)
     }
 
-    MaterialTheme(colorScheme = darkColorScheme(
+    MaterialTheme(colorScheme = if (TemaOscuro) darkColorScheme(
         background = Bg, surface = Bg, primary = Acento, onPrimary = TxtAcento,
         secondary = Acento, tertiary = Acento, primaryContainer = Color(0xFF0C4A6E), onPrimaryContainer = Acento
+    ) else lightColorScheme(
+        background = Bg, surface = Bg, primary = Acento, onPrimary = Color.White,
+        secondary = Acento, tertiary = Acento, primaryContainer = Color(0xFFCFFAFE), onPrimaryContainer = Acento
     )) {
       // ---- Reescalado automatico para pantalla grande (coche) ----
       // En una pantalla grande (>=1000dp de ancho) la app se maqueta como si midiera
@@ -262,7 +284,7 @@ fun C10App(ble: BleController) {
       else densBase
       CompositionLocalProvider(LocalDensity provides densCoche) {
         Surface(
-            modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0F1A2E), Color(0xFF0B0D10), Color(0xFF070A11)))),
+            modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(if (TemaOscuro) listOf(Color(0xFF0F1A2E), Color(0xFF0B0D10), Color(0xFF070A11)) else listOf(Color(0xFFFFFFFF), Color(0xFFF4F6F9), Color(0xFFE9EEF5)))),
             color = Color.Transparent
         ) {
             if (abrirConst) PantallaConstructor(ble, est, conectado) { abrirConst = false } else
@@ -271,6 +293,12 @@ fun C10App(ble: BleController) {
                     .statusBarsPadding().navigationBarsPadding()
                     .padding(horizontal = 14.dp, vertical = 16.dp)
             ) {
+                // ---- Tema ----
+                Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+                    listOf("auto" to t("tema_auto"), "claro" to t("tema_claro"), "oscuro" to t("tema_oscuro")).forEach { (cod, nombre) ->
+                        Chip(nombre, modoTema == cod) { modoTema = cod; prefsTema.edit().putString("tema", cod).apply() }
+                    }
+                }
                 // ---- Idiomas ----
                 Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
                     I18n.idiomas.forEach { (cod, nombre) ->
@@ -729,10 +757,10 @@ fun C10App(ble: BleController) {
                         Spacer(Modifier.height(8.dp))
                         Text("${t("te_meter")}: ${ble.medidor}", color = Txt, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                         Text(t("te_state"), color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        Text(est?.toString() ?: "-", color = Color(0xFF9FE3B0), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                        Text(est?.toString() ?: "-", color = if (TemaOscuro) Color(0xFF9FE3B0) else Color(0xFF166534), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
                         Spacer(Modifier.height(6.dp))
                         Text(t("te_conn"), color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        Text(ble.registro, color = Color(0xFF9FE3B0), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                        Text(ble.registro, color = if (TemaOscuro) Color(0xFF9FE3B0) else Color(0xFF166534), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
                     }
                 }
 
@@ -793,7 +821,7 @@ fun C10App(ble: BleController) {
 internal fun Tarjeta(borde: Color = Line, content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xF7182742), Color(0xFA0D1524), Color(0xFC0A0F1A))))
+            .background(Brush.verticalGradient(if (TemaOscuro) listOf(Color(0xF7182742), Color(0xFA0D1524), Color(0xFC0A0F1A)) else listOf(Color(0xFFFFFFFF), Color(0xFFF8FAFC), Color(0xFFEEF2F7))))
             .border(1.dp, borde, RoundedCornerShape(24.dp)).padding(18.dp),
         content = content
     )
@@ -810,8 +838,8 @@ internal fun Tarjeta(borde: Color = Line, content: @Composable ColumnScope.() ->
 @Composable internal fun AvisoAmarillo(x: String) {
     Box(
         Modifier.fillMaxWidth().padding(vertical = 6.dp).clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF33250A)).border(1.dp, Color(0xFFFBBF24), RoundedCornerShape(12.dp)).padding(11.dp)
-    ) { Text(x, color = Color(0xFFFDE68A), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, lineHeight = 18.sp) }
+            .background(if (TemaOscuro) Color(0xFF33250A) else Color(0xFFFEF3C7)).border(1.dp, Color(0xFFFBBF24), RoundedCornerShape(12.dp)).padding(11.dp)
+    ) { Text(x, color = if (TemaOscuro) Color(0xFFFDE68A) else Color(0xFF92400E), fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, lineHeight = 18.sp) }
 }
 
 // --- Colores oficiales del C10 (recoloreado de la carroceria en la foto) ---
@@ -989,7 +1017,7 @@ private val colorCocheKey = mutableStateOf("")
                 Box(
                     Modifier.padding(horizontal = 5.dp).size(if (sel) 32.dp else 26.dp)
                         .clip(RoundedCornerShape(50)).background(c.sw)
-                        .border(if (sel) 2.dp else 1.dp, if (sel) Acento else Color(0xFF2A3A4D), RoundedCornerShape(50))
+                        .border(if (sel) 2.dp else 1.dp, if (sel) Acento else if (TemaOscuro) Color(0xFF2A3A4D) else Color(0xFFCBD5E1), RoundedCornerShape(50))
                         .clickable {
                             colorCocheKey.value = c.key
                             prefs.edit().putString("color", c.key).apply()
@@ -1005,13 +1033,13 @@ private val colorCocheKey = mutableStateOf("")
 }
 
 @Composable internal fun Nota(x: String) {
-    Text(x, color = Color(0xFFE9EEF5), fontSize = 11.5.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 8.dp))
+    Text(x, color = Txt, fontSize = 11.5.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable internal fun Aviso(x: String) {
-    Text(x, color = Color(0xFFFDE68A), fontSize = 12.sp, lineHeight = 17.sp,
+    Text(x, color = if (TemaOscuro) Color(0xFFFDE68A) else Color(0xFF92400E), fontSize = 12.sp, lineHeight = 17.sp,
         modifier = Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFF2A1A06)).border(1.dp, Color(0xFF92400E), RoundedCornerShape(12.dp)).padding(12.dp))
+            .background(if (TemaOscuro) Color(0xFF2A1A06) else Color(0xFFFEF3C7)).border(1.dp, Color(0xFF92400E), RoundedCornerShape(12.dp)).padding(12.dp))
 }
 
 @Composable internal fun FilaValor(titulo: String, valor: String) {
@@ -1027,7 +1055,7 @@ internal fun Chip(texto: String, activo: Boolean, modifier: Modifier = Modifier,
         modifier
             .then(if (alto > 0) Modifier.heightIn(min = alto.dp) else Modifier)
             .clip(RoundedCornerShape(50))
-            .background(if (activo) (solido ?: Color(0xFF0E5A86)) else Color(0xFF111A2B))
+            .background(if (activo) (solido ?: Color(0xFF0E5A86)) else if (TemaOscuro) Color(0xFF111A2B) else Color(0xFFE2E8F0))
             .border(if (activo) 1.5.dp else 1.dp, if (activo) (solido ?: Acento) else Line, RoundedCornerShape(50))
             .clickable { onClick() }
             .padding(horizontal = if (unaLinea) 3.dp else 11.dp, vertical = 9.dp),
@@ -1046,13 +1074,13 @@ internal fun Boton(
 ) {
     val forma = RoundedCornerShape(50)
     val fondo: Brush = when {
-        !enabled -> Brush.linearGradient(listOf(Color(0xFF151A21), Color(0xFF151A21)))
-        peligro -> Brush.linearGradient(listOf(Color(0xFF3B0D18), Color(0xFF3B0D18)))
+        !enabled -> Brush.linearGradient(listOf(if (TemaOscuro) Color(0xFF151A21) else Color(0xFFE2E8F0), if (TemaOscuro) Color(0xFF151A21) else Color(0xFFE2E8F0)))
+        peligro -> Brush.linearGradient(listOf(if (TemaOscuro) Color(0xFF3B0D18) else Color(0xFFFEE2E2), if (TemaOscuro) Color(0xFF3B0D18) else Color(0xFFFEE2E2)))
         principal -> Brush.linearGradient(listOf(Acento, Acento))
-        else -> Brush.verticalGradient(listOf(Color(0xFF1C2B48), Color(0xFF131F36)))
+        else -> if (TemaOscuro) Brush.verticalGradient(listOf(Color(0xFF1C2B48), Color(0xFF131F36))) else Brush.verticalGradient(listOf(Color(0xFFE2E8F0), Color(0xFFCBD5E1)))
     }
     val borde = when { !enabled -> Line; peligro -> Color(0xFF9F1239); principal -> Color.Transparent; else -> Color(0x4D9FC2FF) }
-    val colorTxt = when { !enabled -> Muted; peligro -> Color(0xFFFECDD3); principal -> Color(0xFF0B0D10); else -> Color(0xFFE9EEF5) }
+    val colorTxt = when { !enabled -> Muted; peligro -> if (TemaOscuro) Color(0xFFFECDD3) else Color(0xFF9F1239); principal -> if (TemaOscuro) Color(0xFF0B0D10) else Color.White; else -> Txt }
     Box(
         modifier.heightIn(min = if (pequeno) 34.dp else 44.dp).clip(forma)
             .background(fondo)
@@ -1087,11 +1115,11 @@ internal fun SliderPM(
 internal fun BotonPM(texto: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.size(40.dp).clip(RoundedCornerShape(50))
-            .background(if (enabled) Color(0xFF1C232D) else Color(0xFF151A21))
+            .background(if (enabled) (if (TemaOscuro) Color(0xFF1C232D) else Color(0xFFE2E8F0)) else (if (TemaOscuro) Color(0xFF151A21) else Color(0xFFF1F5F9)))
             .border(1.dp, Line, RoundedCornerShape(50))
             .clickable(enabled = enabled) { onClick() },
         contentAlignment = Alignment.Center
-    ) { Text(texto, color = if (enabled) Color(0xFFE9EEF5) else Muted, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold) }
+    ) { Text(texto, color = if (enabled) Txt else Muted, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold) }
 }
 
 /** Fila de opcion tipo "radio": titulo, explicacion corta y color. Se ve claro cual esta elegida. */
@@ -1099,7 +1127,7 @@ internal fun BotonPM(texto: String, enabled: Boolean, onClick: () -> Unit) {
 internal fun OpcionFila(titulo: String, desc: String, activo: Boolean, color: Color = Acento, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(14.dp))
-            .background(if (activo) color.copy(alpha = 0.16f) else Color(0xFF151A21))
+            .background(if (activo) color.copy(alpha = 0.16f) else if (TemaOscuro) Color(0xFF151A21) else Color(0xFFF1F5F9))
             .border(1.5.dp, if (activo) color else Line, RoundedCornerShape(14.dp))
             .clickable { onClick() }.padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -1235,7 +1263,7 @@ internal fun MedidorSensor(valor: Int) {
     val frac = (valor / 200f).coerceIn(0f, 1f)
     Box(
         Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp).height(14.dp)
-            .clip(RoundedCornerShape(50)).background(Color(0xFF151A21)).border(1.dp, Color(0xFF273140), RoundedCornerShape(50))
+            .clip(RoundedCornerShape(50)).background(if (TemaOscuro) Color(0xFF151A21) else Color(0xFFE2E8F0)).border(1.dp, if (TemaOscuro) Color(0xFF273140) else Color(0xFFCBD5E1), RoundedCornerShape(50))
     ) {
         if (frac > 0.005f) Box(
             Modifier.fillMaxWidth(frac).fillMaxHeight().background(
