@@ -61,7 +61,7 @@ import kotlin.math.roundToInt
 /** Tema visual: true = oscuro. Lo fija C10App segun el ajuste (automatico, claro u oscuro). */
 internal var TemaOscuro by mutableStateOf(true)
 internal val Bg get() = if (TemaOscuro) Color(0xFF0B0D10) else Color(0xFFF4F6F9)
-internal val Muted get() = if (TemaOscuro) Color(0xFF8A96A8) else Color(0xFF5B6678)
+internal val Muted get() = if (TemaOscuro) Color(0xFFE2E8F0) else Color(0xFF5B6678)
 internal val Acento get() = if (TemaOscuro) Color(0xFF22D3EE) else Color(0xFF0E7490)
 internal val AcentoB get() = if (TemaOscuro) Color(0xFF0891B2) else Color(0xFF155E75)
 internal val TxtAcento = Color.White
@@ -1223,15 +1223,20 @@ private fun BigButton(
     icono: ImageVector, enabled: Boolean, seleccion: Int = 0, onClick: () -> Unit   // seleccion: 1 = puesto ahora, -1 = no puesto, 0 = sin dato
 ) {
     val forma = RoundedCornerShape(28.dp)
-    val fondo = if (encendido) Brush.verticalGradient(listOf(Color(0xFF22C55E), Color(0xFF15803D)))
-                else Brush.verticalGradient(listOf(Color(0xFFF43F5E), Color(0xFF9F1239)))
-    val colorIc = Color.White
-    val colorTxt = Color.White
+    // Solo la opcion puesta ahora va en color (verde ON / rojo OFF); la otra y los casos sin dato van neutros.
+    val seleccionado = seleccion > 0
+    val fondo = when {
+        !seleccionado && TemaOscuro -> Brush.verticalGradient(listOf(Color(0xFF1C2B48), Color(0xFF131F36)))
+        !seleccionado -> Brush.verticalGradient(listOf(Color(0xFFE2E8F0), Color(0xFFCBD5E1)))
+        encendido -> Brush.verticalGradient(listOf(Color(0xFF22C55E), Color(0xFF15803D)))
+        else -> Brush.verticalGradient(listOf(Color(0xFFF43F5E), Color(0xFF9F1239)))
+    }
+    val colorIc = if (seleccionado) Color.White else Txt
+    val colorTxt = if (seleccionado) Color.White else Txt
     Column(
         modifier.height(96.dp).clip(forma)
-            .alpha(if (seleccion < 0) 0.45f else 1f)
             .background(fondo)
-            .border(if (seleccion > 0) 3.dp else 1.dp, if (seleccion > 0) Color.White else Color.Transparent, forma)
+            .border(if (seleccionado) 3.dp else 1.dp, if (seleccionado) Color.White else Line, forma)
             .clickable(enabled = enabled) { onClick() }
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
