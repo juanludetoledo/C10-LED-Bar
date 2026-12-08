@@ -60,7 +60,7 @@ import kotlin.math.roundToInt
 
 /** Tema visual: true = oscuro. Lo fija C10App segun el ajuste (automatico, claro u oscuro). */
 internal var TemaOscuro by mutableStateOf(true)
-internal val Bg get() = if (TemaOscuro) Color(0xFF0B0D10) else Color(0xFFF4F6F9)
+internal val Bg get() = if (TemaOscuro) Color(0xFF000000) else Color(0xFFF4F6F9)
 internal val Muted get() = if (TemaOscuro) Color(0xFFF1F5F9) else Color(0xFF243044)
 internal val Acento get() = if (TemaOscuro) Color(0xFF22D3EE) else Color(0xFF0E7490)
 internal val AcentoB get() = if (TemaOscuro) Color(0xFF0891B2) else Color(0xFF155E75)
@@ -284,7 +284,7 @@ fun C10App(ble: BleController) {
       else densBase
       CompositionLocalProvider(LocalDensity provides densCoche) {
         Surface(
-            modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(if (TemaOscuro) listOf(Color(0xFF0F1A2E), Color(0xFF0B0D10), Color(0xFF070A11)) else listOf(Color(0xFFFFFFFF), Color(0xFFF4F6F9), Color(0xFFE9EEF5)))),
+            modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(if (TemaOscuro) listOf(Color(0xFF05080D), Color(0xFF000000), Color(0xFF000000)) else listOf(Color(0xFFFFFFFF), Color(0xFFF4F6F9), Color(0xFFE9EEF5)))),
             color = Color.Transparent
         ) {
             if (abrirConst) PantallaConstructor(ble, est, conectado) { abrirConst = false } else
@@ -821,7 +821,7 @@ fun C10App(ble: BleController) {
 internal fun Tarjeta(borde: Color = Line, content: @Composable ColumnScope.() -> Unit) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp))
-            .background(Brush.verticalGradient(if (TemaOscuro) listOf(Color(0xF7182742), Color(0xFA0D1524), Color(0xFC0A0F1A)) else listOf(Color(0xFFFFFFFF), Color(0xFFF8FAFC), Color(0xFFEEF2F7))))
+            .background(Brush.verticalGradient(if (TemaOscuro) listOf(Color(0xF70E1626), Color(0xFA080C15), Color(0xFC05070C)) else listOf(Color(0xFFFFFFFF), Color(0xFFF8FAFC), Color(0xFFEEF2F7))))
             .border(1.dp, borde, RoundedCornerShape(24.dp)).padding(18.dp),
         content = content
     )
