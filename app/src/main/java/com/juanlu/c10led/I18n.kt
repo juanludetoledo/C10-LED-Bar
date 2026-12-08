@@ -30,6 +30,12 @@ object I18n {
         try { ctx.getSharedPreferences(PREFS, 0).edit().putString(CLAVE, c).apply() } catch (e: Exception) { }
     }
 
+    /** true si el usuario ya eligio idioma (o el aviso de primera vez ya se contesto). */
+    fun tieneGuardado(ctx: Context): Boolean = try { ctx.getSharedPreferences(PREFS, 0).contains(CLAVE) } catch (e: Exception) { true }
+
+    /** Idioma que trae el dispositivo, o español si no es uno de los disponibles. */
+    fun idiomaDispositivo(): String = when (Locale.getDefault().language) { "en" -> "en"; "pt" -> "pt"; "zh" -> "zh"; else -> "es" }
+
     fun t(clave: String): String = TEXTOS[clave]?.get(indice[codigo] ?: 0) ?: clave
 
     /** Texto con argumento: sustituye {0}. */
@@ -58,6 +64,9 @@ object I18n {
         "fail" to arrayOf("No se pudo enviar la orden. Comprueba la conexión y vuelve a pulsar.", "Could not send the command. Check the connection and try again.", "Não foi possível enviar o comando. Verifique a conexão e tente de novo.", "指令发送失败。请检查连接后重试。"),
         "sending" to arrayOf("Enviando…", "Sending…", "Enviando…", "发送中…"),
         "lang" to arrayOf("Idioma", "Language", "Idioma", "语言"),
+        "idi_title" to arrayOf("Elige el idioma", "Choose your language", "Escolhe o idioma", "选择语言"),
+        "idi_device" to arrayOf("Usar el del dispositivo", "Use the device language", "Usar o do dispositivo", "使用设备语言"),
+        "idi_hint" to arrayOf("Puedes cambiarlo luego en Sistema.", "You can change it later in System.", "Podes mudar depois em Sistema.", "稍后可在「系统」中更改。"),
         "quick" to arrayOf("CONTROL RÁPIDO", "QUICK CONTROL", "CONTROLE RÁPIDO", "快速控制"),
         "off_t" to arrayOf("OFF · APAGAR BARRA", "OFF · TURN BAR OFF", "OFF · DESLIGAR BARRA", "关闭 · 关灯条"),
         "off_s" to arrayOf("Bloqueo manual", "Manual lock", "Bloqueio manual", "手动锁定"),
@@ -112,7 +121,7 @@ object I18n {
         "se_meter" to arrayOf("Medidor en vivo", "Live meter", "Medidor ao vivo", "实时检测条"),
         "se_meter_hint" to arrayOf("Mueve o golpea suavemente el coche: al llegar a la línea, se detecta movimiento.", "Gently move or tap the car: when the bar reaches the line, movement is detected.", "Mova ou toque suavemente no carro: ao chegar à linha, deteta-se movimento.", "轻轻晃动或敲击车辆:当检测条到达标线时即判定为移动。"),
         "se_base" to arrayOf("Brillo fijo de arranque", "Start-up fixed brightness", "Brilho fixo de arranque", "启动固定亮度"),
-        "se_base_h" to arrayOf("Es el brillo por defecto con el que la barra SIEMPRE arranca, sin día ni noche (0–100; de fábrica 65). Después la app puede cambiarlo con el modo día/noche. Se graba con GUARDAR.", "This is the default brightness the bar ALWAYS starts with, with no day or night (0–100; factory 65). Afterwards the app can change it with day/night mode. Stored with SAVE.", "Este é o brilho padrão com que a barra SEMPRE arranca, sem dia nem noite (0–100; de fábrica 65). Depois a app pode alterá-lo com o modo dia/noite. Grava-se com GUARDAR.", "这是灯条每次启动时始终使用的默认亮度,与白天/夜间无关(0–100;出厂为 65)。之后应用可通过白天/夜间模式改变它。点按“保存”后写入。"),
+        "se_base_h" to arrayOf("Es el brillo por defecto con el que la barra SIEMPRE arranca, sin día ni noche (0–100; de fábrica 60). Después la app puede cambiarlo con el modo día/noche. Se graba con GUARDAR.", "This is the default brightness the bar ALWAYS starts with, with no day or night (0–100; factory 60). Afterwards the app can change it with day/night mode. Stored with SAVE.", "Este é o brilho padrão com que a barra SEMPRE arranca, sem dia nem noite (0–100; de fábrica 60). Depois a app pode alterá-lo com o modo dia/noite. Grava-se com GUARDAR.", "这是灯条每次启动时始终使用的默认亮度,与白天/夜间无关(0–100;出厂为 65)。之后应用可通过白天/夜间模式改变它。点按“保存”后写入。"),
         "se_welcome" to arrayOf("Bienvenida al encender", "Welcome animation", "Animação de boas-vindas", "开机欢迎动画"),
         "w1" to arrayOf("Clásica", "Classic", "Clássica", "经典"),
         "w2" to arrayOf("Película", "Film", "Filme", "电影"),
@@ -143,6 +152,8 @@ object I18n {
         "sy_info" to arrayOf("Información", "Information", "Informação", "信息"),
         "sy_version" to arrayOf("Versión del sketch", "Sketch version", "Versão do sketch", "固件版本"),
         "sy_conn" to arrayOf("Conectados a la barra", "Connected to the bar", "Conectados à barra", "已连接灯条"),
+        "tm_lock" to arrayOf("Bloqueado: pulsa para ajustar los tiempos", "Locked: tap to adjust the times", "Bloqueado: toque para ajustar os tempos", "已锁定：点击后可调整时间"),
+        "tm_unlock" to arrayOf("Desbloqueado: pulsa para volver a bloquear", "Unlocked: tap to lock again", "Desbloqueado: toque para bloquear de novo", "已解锁：点击可再次锁定"),
         "sy_sensor" to arrayOf("Sensor de movimiento", "Motion sensor", "Sensor de movimento", "运动传感器"),
         "sy_sens_ok" to arrayOf("Detectado", "Detected", "Detetado", "已检测到"),
         "sy_sens_no" to arrayOf("No detectado (luz fija)", "Not detected (fixed light)", "Não detetado (luz fixa)", "未检测到(常亮)"),
@@ -429,13 +440,13 @@ object I18n {
         "mf_ign" to arrayOf("Ignorar (OFF)", "Ignore (OFF)", "Ignorar (OFF)", "忽略 (OFF)"),
         "mf_old" to arrayOf("Ignorar el sensor necesita el sketch v4.13 o posterior (FW 2.7). Con el sketch actual este botón no hace nada.", "Ignoring the sensor needs sketch v4.13 or later (FW 2.7). With the current sketch this button does nothing.", "Ignorar o sensor precisa do sketch v4.13 ou posterior (FW 2.7). Com o sketch atual este botão não faz nada.", "忽略传感器需要 v4.13 或更新的固件 (FW 2.7)。当前固件下此按钮无效。"),
         "mf_br" to arrayOf("Brillo fijo", "Fixed brightness", "Brilho fixo", "固定亮度"),
-        "mf_br_d" to arrayOf("Arranca y se queda a 65 (650), de día y de noche.", "Starts and stays at 65 (650), day and night.", "Arranca e fica a 65 (650), de dia e de noite.", "启动并保持在 65 (650),白天和夜晚相同。"),
+        "mf_br_d" to arrayOf("Arranca y se queda a 60 (600), de día y de noche.", "Starts and stays at 60 (600), day and night.", "Arranca e fica a 60 (600), de dia e de noite.", "启动并保持在 60 (600),白天和夜晚相同。"),
         "mf_br_b" to arrayOf("Fijar a 65", "Set to 65", "Fixar em 65", "设为 65"),
         "mf_prog" to arrayOf("Programación día / noche", "Day / night schedule", "Programação dia / noite", "白天 / 夜晚计划"),
         "mf_auto" to arrayOf("Automática", "Automatic", "Automática", "自动"),
         "mf_off" to arrayOf("OFF", "OFF", "OFF", "关闭"),
         "mf_prog_d" to arrayOf("Si está en OFF, la hora o el sol no cambian el brillo.", "If OFF, the time or the sun do not change the brightness.", "Se estiver em OFF, a hora ou o sol não mudam o brilho.", "关闭时,时间或日出日落不会改变亮度。"),
-        "mf_note" to arrayOf("Al activar «Barra siempre fija» se ponen solos: respiración 0 s, ping‑pong desactivado, brillo 65, sensor ignorado y programación OFF. Después pulsa PROBAR o GUARDAR más abajo.", "Turning on “Bar always fixed” sets breathing 0 s, ping‑pong off, brightness 65, sensor ignored and schedule OFF. Then press TRY or SAVE below.", "Ao ativar «Barra sempre fixa» ficam: respiração 0 s, ping‑pong desativado, brilho 65, sensor ignorado e programação OFF. Depois prima TESTAR ou GUARDAR abaixo.", "开启「灯条始终常亮」会自动设置:呼吸 0 秒、乒乓关闭、亮度 65、忽略传感器、计划关闭。然后点下方的试用或保存。"),
+        "mf_note" to arrayOf("Al activar «Barra siempre fija» se ponen solos: respiración 0 s, ping‑pong desactivado, brillo 60, sensor ignorado y programación OFF. Después pulsa PROBAR o GUARDAR más abajo.", "Turning on “Bar always fixed” sets breathing 0 s, ping‑pong off, brightness 60, sensor ignored and schedule OFF. Then press TRY or SAVE below.", "Ao ativar «Barra sempre fixa» ficam: respiração 0 s, ping‑pong desativado, brilho 60, sensor ignorado e programação OFF. Depois prima TESTAR ou GUARDAR abaixo.", "开启「灯条始终常亮」会自动设置:呼吸 0 秒、乒乓关闭、亮度 60、忽略传感器、计划关闭。然后点下方的试用或保存。"),
         "se_sens_off" to arrayOf("OFF (ignorado)", "OFF (ignored)", "OFF (ignorado)", "关闭(忽略)"),
         "act_off" to arrayOf("Barra apagada", "Bar off", "Barra desligada", "灯条已关闭"),
         "act_con" to arrayOf("Conectando…", "Connecting…", "A ligar…", "连接中…"),

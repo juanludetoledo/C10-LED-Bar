@@ -16,8 +16,8 @@ android {
         applicationId = "com.juanlu.c10led"
         minSdk = 26
         targetSdk = 34
-        versionCode = 63
-        versionName = "3.2.4-V20"
+        versionCode = 64
+        versionName = "3.2.5-V21"
     }
 
     // La clave de firma NO esta en este repositorio. La APK oficial se firma aparte y se publica en Releases.

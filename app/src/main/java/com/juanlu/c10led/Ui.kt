@@ -57,10 +57,10 @@ import kotlinx.coroutines.launch
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
-internal val Bg = Color(0xFF080C14)
-internal val Muted = Color(0xFFABB7C9)
-internal val Acento = Color(0xFF38BDF8)
-internal val AcentoB = Color(0xFF2563EB)
+internal val Bg = Color(0xFF0B0D10)
+internal val Muted = Color(0xFF8A96A8)
+internal val Acento = Color(0xFF22D3EE)
+internal val AcentoB = Color(0xFF0891B2)
 internal val TxtAcento = Color.White
 internal val Line = Color(0x33A3B4CC)
 private val Condensada = FontFamily(android.graphics.Typeface.create("sans-serif-condensed", android.graphics.Typeface.BOLD))
@@ -84,6 +84,26 @@ fun C10App(ble: BleController) {
         if (faltan) launcher.launch(permisosNecesarios()) else ble.conectar()
     }
     LaunchedEffect(Unit) { pedirYConectar() }
+
+    // Aviso de primera vez: usar el idioma del dispositivo o elegir uno.
+    var pedirIdioma by remember { mutableStateOf(!I18n.tieneGuardado(ctx)) }
+    if (pedirIdioma) {
+        AlertDialog(
+            onDismissRequest = { },
+            title = { Text(t("idi_title")) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(t("idi_hint"), fontSize = 13.sp)
+                    I18n.idiomas.forEach { (cod, nombre) ->
+                        Chip(nombre, false, Modifier.fillMaxWidth()) { I18n.poner(ctx, cod); pedirIdioma = false }
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { I18n.poner(ctx, I18n.idiomaDispositivo()); pedirIdioma = false }) { Text(t("idi_device")) }
+            }
+        )
+    }
 
     val conectado = ble.conn == Conn.CONECTADO
     val est = ble.estado
@@ -193,7 +213,7 @@ fun C10App(ble: BleController) {
 
     // Vista en vivo de la barra: se pide mientras se ven las pestanas Control o Efectos.
     LaunchedEffect(conectado, pestana) {
-        while (conectado && (pestana == 0 || pestana == 1)) { ble.enviar("LIVE:1"); delay(8000) }
+        while (conectado && (pestana == 0 || pestana == 1)) { ble.enviar("LIVE:1"); delay(5000) }
     }
 
     // Medidor del sensor: se pide mientras se ve la pestana de ajustes o la pantalla tecnica.
@@ -242,7 +262,7 @@ fun C10App(ble: BleController) {
       else densBase
       CompositionLocalProvider(LocalDensity provides densCoche) {
         Surface(
-            modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0F1A2E), Color(0xFF080C14), Color(0xFF070A11)))),
+            modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF0F1A2E), Color(0xFF0B0D10), Color(0xFF070A11)))),
             color = Color.Transparent
         ) {
             if (abrirConst) PantallaConstructor(ble, est, conectado) { abrirConst = false } else
@@ -505,8 +525,9 @@ fun C10App(ble: BleController) {
                                     Switch(checked = fijoOn, onCheckedChange = { on ->
                                         if (on) {
                                             if (a.k > 0) kPrev = a.k
-                                            aj = a.copy(r = 0, p = 0, d = 650, k = if (fwSens) 0 else a.k)
+                                            aj = a.copy(r = 0, p = 0, d = 600, k = if (fwSens) 0 else a.k)
                                             if (prog.activa) cambiarProg(prog.copy(activa = false))
+                                            ble.enviar("FIJO:600")
                                         } else {
                                             aj = a.copy(r = 30, p = 6, k = kPrev.coerceIn(1, 10))
                                         }
@@ -523,13 +544,12 @@ fun C10App(ble: BleController) {
                                 Spacer(Modifier.height(10.dp))
                                 Text(t("mf_br"), color = Txt, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 Nota(t("mf_br_d"))
-                                Chip(t("mf_br_b"), a.d == 650, Modifier.fillMaxWidth()) { aj = a.copy(d = 650) }
                                 Spacer(Modifier.height(10.dp))
                                 Text(t("mf_prog"), color = Txt, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                                 Nota(t("mf_prog_d"))
                                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Chip(t("mf_auto"), prog.activa, Modifier.weight(1f)) { cambiarProg(prog.copy(activa = true)) }
-                                    Chip(t("mf_off"), !prog.activa, Modifier.weight(1f)) { cambiarProg(prog.copy(activa = false)) }
+                                    Chip(t("mf_auto"), prog.activa, Modifier.weight(1f), solido = Color(0xFF22C55E)) { cambiarProg(prog.copy(activa = true)) }
+                                    Chip(t("mf_off"), !prog.activa, Modifier.weight(1f), solido = Color(0xFFDC2626), textoSolido = Color.White) { cambiarProg(prog.copy(activa = false)); ble.enviar("FIJO:600") }
                                 }
                                 Nota(t("mf_note"))
                             }
@@ -539,17 +559,19 @@ fun C10App(ble: BleController) {
                             Etiq(t("se_title"))
                             AvisoAmarillo(t("se_warn"))
                             Nota(t("se_desc"))
+                            var tiemposLibres by remember { mutableStateOf(false) }
                             if (a == null) {
                                 Nota(t("s_nocon"))
                             } else {
                                 Spacer(Modifier.height(8.dp))
+                                Boton(if (tiemposLibres) t("tm_unlock") else t("tm_lock"), Modifier.fillMaxWidth(), pequeno = true) { tiemposLibres = !tiemposLibres }
                                 FilaValor(t("se_base"), "${(a.d / 10.0).roundToInt()}")
-                                SliderPM(a.d / 10f, 3f..100f, 1f) { v, _ -> aj = a.copy(d = (v.roundToInt() * 10).coerceAtLeast(30)) }
+                                SliderPM(a.d / 10f, 3f..100f, 1f, tiemposLibres) { v, _ -> aj = a.copy(d = (v.roundToInt() * 10).coerceAtLeast(30)) }
                                 Nota(t("se_base_h"))
                                 FilaValor(t("se_wait"), t("se_sec", "${a.e}"))
-                                SliderPM(a.e.toFloat(), 5f..300f, 1f) { v, _ -> aj = a.copy(e = v.roundToInt()) }
+                                SliderPM(a.e.toFloat(), 5f..300f, 1f, tiemposLibres) { v, _ -> aj = a.copy(e = v.roundToInt()) }
                                 FilaValor(t("se_breath"), if (a.r == 0) "0" else t("se_sec", "${a.r}"))
-                                SliderPM(a.r.toFloat(), 0f..600f, 5f) { x, _ ->
+                                SliderPM(a.r.toFloat(), 0f..600f, 5f, tiemposLibres) { x, _ ->
                                     val q = (x / 5f).roundToInt() * 5
                                     aj = a.copy(r = if (q in 1..9) (if (x < a.r) 0 else 10) else q)
                                 }
@@ -576,7 +598,7 @@ fun C10App(ble: BleController) {
                                 }
                                 if (a.p >= 4) {
                                     FilaValor(t("se_alt"), t("se_sec", "${a.pa}"))
-                                    SliderPM(a.pa.toFloat(), 5f..300f, 1f) { v, _ -> aj = a.copy(pa = v.roundToInt()) }
+                                    SliderPM(a.pa.toFloat(), 5f..300f, 1f, tiemposLibres) { v, _ -> aj = a.copy(pa = v.roundToInt()) }
                                     Nota(t("se_alt_h"))
                                 }
                                 if (a.p != 0) {
@@ -853,7 +875,7 @@ private val colorCocheKey = mutableStateOf("")
 @Composable private fun PanelHud(v: IntArray, activos: Int, pwm: Int, modo: String) {
     Column(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFF05080F)).border(1.5.dp, Acento.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
+            .background(Color(0xFF0B0D10)).border(1.5.dp, Acento.copy(alpha = 0.55f), RoundedCornerShape(14.dp))
             .padding(horizontal = 12.dp, vertical = 10.dp)
     ) {
         // Titulo enmarcado con lineas a los lados (diseno de la referencia)
@@ -873,7 +895,7 @@ private val colorCocheKey = mutableStateOf("")
                 val vi = v.getOrElse(i) { 0 }; val lit = vi > 8; val bf = vi.coerceIn(0, 255) / 255f
                 if (lit) drawRoundRect(colSeg(bf).copy(alpha = 0.30f * bf),
                     Offset(x - gap, 0f), Size(sw + 2f * gap, h), CornerRadius(rad))
-                drawRoundRect(if (lit) colSeg(bf) else Color(0xFF1C2433),
+                drawRoundRect(if (lit) colSeg(bf) else Color(0xFF1C232D),
                     Offset(x, h * 0.04f), Size(sw, h * 0.92f), CornerRadius(rad))
                 if (lit) drawRoundRect(Color.White.copy(alpha = 0.18f * bf),
                     Offset(x, h * 0.04f), Size(sw, h * 0.30f), CornerRadius(rad))
@@ -983,7 +1005,7 @@ private val colorCocheKey = mutableStateOf("")
 }
 
 @Composable internal fun Nota(x: String) {
-    Text(x, color = Muted, fontSize = 11.5.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 8.dp))
+    Text(x, color = Color(0xFFE9EEF5), fontSize = 11.5.sp, lineHeight = 16.sp, modifier = Modifier.padding(top = 8.dp))
 }
 
 @Composable internal fun Aviso(x: String) {
@@ -1000,18 +1022,18 @@ private val colorCocheKey = mutableStateOf("")
 }
 
 @Composable
-internal fun Chip(texto: String, activo: Boolean, modifier: Modifier = Modifier, alto: Int = 0, unaLinea: Boolean = false, onClick: () -> Unit) {
+internal fun Chip(texto: String, activo: Boolean, modifier: Modifier = Modifier, alto: Int = 0, unaLinea: Boolean = false, solido: Color? = null, textoSolido: Color = Color(0xFF0B0D10), onClick: () -> Unit) {
     Box(
         modifier
             .then(if (alto > 0) Modifier.heightIn(min = alto.dp) else Modifier)
             .clip(RoundedCornerShape(50))
-            .background(if (activo) Color(0xFF0E5A86) else Color(0xFF111A2B))
-            .border(if (activo) 1.5.dp else 1.dp, if (activo) Acento else Line, RoundedCornerShape(50))
+            .background(if (activo) (solido ?: Color(0xFF0E5A86)) else Color(0xFF111A2B))
+            .border(if (activo) 1.5.dp else 1.dp, if (activo) (solido ?: Acento) else Line, RoundedCornerShape(50))
             .clickable { onClick() }
             .padding(horizontal = if (unaLinea) 3.dp else 11.dp, vertical = 9.dp),
         contentAlignment = Alignment.Center
     ) {
-        Text(texto, color = if (activo) Color(0xFFE0F2FE) else Muted, fontSize = if (unaLinea) 10.5.sp else 11.5.sp,
+        Text(texto, color = if (activo) (if (solido != null) textoSolido else Color(0xFFECFEFF)) else Muted, fontSize = if (unaLinea) 10.5.sp else 11.5.sp,
             fontWeight = FontWeight.ExtraBold, textAlign = TextAlign.Center,
             maxLines = if (unaLinea) 1 else 2, softWrap = !unaLinea)
     }
@@ -1024,13 +1046,13 @@ internal fun Boton(
 ) {
     val forma = RoundedCornerShape(50)
     val fondo: Brush = when {
-        !enabled -> Brush.linearGradient(listOf(Color(0xFF0D1421), Color(0xFF0D1421)))
+        !enabled -> Brush.linearGradient(listOf(Color(0xFF151A21), Color(0xFF151A21)))
         peligro -> Brush.linearGradient(listOf(Color(0xFF3B0D18), Color(0xFF3B0D18)))
-        principal -> Brush.horizontalGradient(listOf(Color(0xFF22B3F3), AcentoB))
+        principal -> Brush.linearGradient(listOf(Acento, Acento))
         else -> Brush.verticalGradient(listOf(Color(0xFF1C2B48), Color(0xFF131F36)))
     }
     val borde = when { !enabled -> Line; peligro -> Color(0xFF9F1239); principal -> Color.Transparent; else -> Color(0x4D9FC2FF) }
-    val colorTxt = when { !enabled -> Muted; peligro -> Color(0xFFFECDD3); principal -> TxtAcento; else -> Color(0xFFE5EDF8) }
+    val colorTxt = when { !enabled -> Muted; peligro -> Color(0xFFFECDD3); principal -> Color(0xFF0B0D10); else -> Color(0xFFE9EEF5) }
     Box(
         modifier.heightIn(min = if (pequeno) 34.dp else 44.dp).clip(forma)
             .background(fondo)
@@ -1065,11 +1087,11 @@ internal fun SliderPM(
 internal fun BotonPM(texto: String, enabled: Boolean, onClick: () -> Unit) {
     Box(
         Modifier.size(40.dp).clip(RoundedCornerShape(50))
-            .background(if (enabled) Color(0xFF15213A) else Color(0xFF0D1421))
+            .background(if (enabled) Color(0xFF1C232D) else Color(0xFF151A21))
             .border(1.dp, Line, RoundedCornerShape(50))
             .clickable(enabled = enabled) { onClick() },
         contentAlignment = Alignment.Center
-    ) { Text(texto, color = if (enabled) Color(0xFFE5EDF8) else Muted, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold) }
+    ) { Text(texto, color = if (enabled) Color(0xFFE9EEF5) else Muted, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold) }
 }
 
 /** Fila de opcion tipo "radio": titulo, explicacion corta y color. Se ve claro cual esta elegida. */
@@ -1077,7 +1099,7 @@ internal fun BotonPM(texto: String, enabled: Boolean, onClick: () -> Unit) {
 internal fun OpcionFila(titulo: String, desc: String, activo: Boolean, color: Color = Acento, onClick: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(14.dp))
-            .background(if (activo) color.copy(alpha = 0.16f) else Color(0xFF0D1421))
+            .background(if (activo) color.copy(alpha = 0.16f) else Color(0xFF151A21))
             .border(1.5.dp, if (activo) color else Line, RoundedCornerShape(14.dp))
             .clickable { onClick() }.padding(horizontal = 12.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -1146,7 +1168,7 @@ internal fun SelectorModoParado(p: Int, color: Color, incluirApagado: Boolean, i
 @Composable
 internal fun Insignia(num: Int, color: Color) {
     Box(Modifier.size(26.dp).clip(RoundedCornerShape(50)).background(color), contentAlignment = Alignment.Center) {
-        Text("$num", color = Color(0xFF05080F), fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+        Text("$num", color = Color(0xFF0B0D10), fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
     }
 }
 
@@ -1213,7 +1235,7 @@ internal fun MedidorSensor(valor: Int) {
     val frac = (valor / 200f).coerceIn(0f, 1f)
     Box(
         Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp).height(14.dp)
-            .clip(RoundedCornerShape(50)).background(Color(0xFF0A111D)).border(1.dp, Color(0xFF2C3D57), RoundedCornerShape(50))
+            .clip(RoundedCornerShape(50)).background(Color(0xFF151A21)).border(1.dp, Color(0xFF273140), RoundedCornerShape(50))
     ) {
         if (frac > 0.005f) Box(
             Modifier.fillMaxWidth(frac).fillMaxHeight().background(
