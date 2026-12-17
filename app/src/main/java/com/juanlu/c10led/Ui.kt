@@ -705,6 +705,10 @@ fun C10App(ble: BleController) {
                             Boton(t("kofi_b"), Modifier.fillMaxWidth(), principal = true) {
                                 try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://ko-fi.com/juanludetoledo")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { }
                             }
+                            Spacer(Modifier.height(6.dp))
+                            Boton(t("paypal_b"), Modifier.fillMaxWidth(), principal = true) {
+                                try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://paypal.me/Juanludetoledo")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { }
+                            }
                         }
                         Spacer(Modifier.height(12.dp))
                         Tarjeta {

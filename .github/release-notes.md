@@ -6,4 +6,4 @@
 
 New in V22: light, dark or automatic theme (follows the phone), new look (flat cyan main button, solid green ON and red OFF when selected), language picker on first start (device language or your choice), and the time sliders are locked until you unlock them, so they are not moved by accident.
 
-☕ Like it? [Buy me a coffee on Ko-fi](https://ko-fi.com/juanludetoledo)
+☕ Like it? [Buy me a coffee on Ko-fi](https://ko-fi.com/juanludetoledo) or [PayPal](https://paypal.me/Juanludetoledo)

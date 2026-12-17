@@ -14,7 +14,8 @@
   <a href="https://github.com/juanludetoledo/C10-LED-Bar/issues"><b>🐞 Report an Issue (GitHub Issues)</b></a> ·
   <a href="https://t.me/juanludetoledo"><b>💬 Telegram</b></a> ·
   <a href="https://www.alibaba.com/x/1lBZ7u1?ck=pdp"><b>🛒 Buy the LED bar</b></a> ·
-  <a href="https://ko-fi.com/juanludetoledo"><b>☕ Ko-fi</b></a>
+  <a href="https://ko-fi.com/juanludetoledo"><b>☕ Ko-fi</b></a> ·
+  <a href="https://paypal.me/Juanludetoledo"><b>💶 PayPal</b></a>
 </p>
 
 <p align="center">
@@ -22,6 +23,7 @@
   <a href="https://www.tiktok.com/@juanludetoledo"><img src="https://img.shields.io/badge/TikTok-@juanludetoledo-000000?logo=tiktok&logoColor=white" alt="TikTok @juanludetoledo"/></a>
   <a href="https://www.instagram.com/juanludetoledo"><img src="https://img.shields.io/badge/Instagram-@juanludetoledo-E4405F?logo=instagram&logoColor=white" alt="Instagram @juanludetoledo"/></a>
   <a href="https://ko-fi.com/juanludetoledo"><img src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-29ABE0?logo=kofi&logoColor=white" alt="Ko-fi"/></a>
+  <a href="https://paypal.me/Juanludetoledo"><img src="https://img.shields.io/badge/PayPal-Donate-00457C?logo=paypal&logoColor=white" alt="PayPal"/></a>
 </p>
 
 ---
@@ -32,7 +34,7 @@
 
 > [!IMPORTANT]
 > **Free to use:** the app, the manuals and the hardware assembly guide are free and public. The firmware is flashed with the **Windows installer** and needs a **free key** — ask for it on **[Telegram @juanludetoledo](https://t.me/juanludetoledo)**.
-> If you like the project and want to support it, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/juanludetoledo)**.
+> If you like the project and want to support it, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/juanludetoledo)** / **[PayPal](https://paypal.me/Juanludetoledo)**.
 
 ### Main Features
 
@@ -110,6 +112,7 @@ For installation help: **Telegram [@juanludetoledo](https://t.me/juanludetoledo)
 **C10 LED Control** is created and maintained by **[juanludetoledo](https://github.com/juanludetoledo)**. It is free, public and ad-free. If it makes your C10 shine and you'd like to buy me a coffee:
 
 - ☕ **Ko-fi:** [https://ko-fi.com/juanludetoledo](https://ko-fi.com/juanludetoledo)
+- 💶 **PayPal:** [https://paypal.me/Juanludetoledo](https://paypal.me/Juanludetoledo)
 
 Thank you! ❤️
 

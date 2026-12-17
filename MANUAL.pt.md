@@ -5,7 +5,7 @@
 Guia do **C10 LED Control**, a app que controla a barra LED frontal do **Leapmotor C10**, desenvolvida por **[juanludetoledo](https://github.com/juanludetoledo)** ([juanludetoledo/C10-LED-Bar](https://github.com/juanludetoledo/C10-LED-Bar)).
 
 > [!IMPORTANT]
-> **Tudo é gratuito**: a app, o firmware e o manual de montagem do hardware. Se gostar do projeto e quiser apoiá-lo, pode pagar-me um café no **[Ko-fi](https://ko-fi.com/juanludetoledo)**.
+> **Tudo é gratuito**: a app, o firmware e o manual de montagem do hardware. Se gostar do projeto e quiser apoiá-lo, pode pagar-me um café no **[Ko-fi](https://ko-fi.com/juanludetoledo)** / **[PayPal](https://paypal.me/Juanludetoledo)**.
 
 > [!WARNING]
 > Faça toda a configuração **com o carro estacionado**. Os shows e efeitos são para o carro parado: param sozinhos se o carro se mover.
@@ -172,6 +172,7 @@ A app é para Android. Num **iPhone**, ligue-se à rede **`JUANLU_C10LED_WiFi`**
 - 🐞 **Erros e sugestões:** abra um pedido em **[GitHub Issues](https://github.com/juanludetoledo/C10-LED-Bar/issues)** com o modelo do telemóvel, a versão da app e a do sketch.
 - 💬 **Suporte:** Telegram **[@juanludetoledo](https://t.me/juanludetoledo)**.
 - ☕ **Ko-fi:** [https://ko-fi.com/juanludetoledo](https://ko-fi.com/juanludetoledo)
+- 💶 **PayPal:** [https://paypal.me/Juanludetoledo](https://paypal.me/Juanludetoledo)
 - 📺 **Siga-me como @juanludetoledo:** [YouTube](https://www.youtube.com/@juanludetoledo) · [TikTok](https://www.tiktok.com/@juanludetoledo) · [Instagram](https://www.instagram.com/juanludetoledo)
 
 Projeto independente, sem relação com a Leapmotor.
