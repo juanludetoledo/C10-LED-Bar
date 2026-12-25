@@ -1,11 +1,11 @@
 {
-  "codigo": 66,
-  "version": "V23",
-  "apk": "https://github.com/juanludetoledo/C10-LED-Bar/releases/download/v23/C10-LED-Control-V23-release.apk",
+  "codigo": 67,
+  "version": "V24",
+  "apk": "https://github.com/juanludetoledo/C10-LED-Bar/releases/download/v24/C10-LED-Control-V24-release.apk",
   "notas": {
-    "es": "Nuevo apartado para actualizar la app desde dentro: en el móvil se instala directamente dando permiso; en el coche la descargas al USB y la abres con el explorador de archivos.",
-    "en": "New section to update the app from inside it: on the phone it installs directly with permission; in the car you download it to a USB stick and open it with the file manager.",
-    "pt": "Nova secção para atualizar a app a partir de dentro: no telemóvel instala diretamente com permissão; no carro descarregas para um USB e abres com o gestor de ficheiros.",
-    "zh": "新增应用内更新功能:在手机上授予权限即可直接安装;在车机上下载到U盘,用文件管理器打开安装。"
+    "es": "Nuevo boton «Instalar desde archivo»: entra en los ficheros (por ejemplo el USB), elige el APK descargado y se instala desde la propia app. Al terminar puedes darle a «Abrir» y entra directo en la version nueva.",
+    "en": "New «Install from file» button: browse the files (for example the USB stick), pick the downloaded APK and install it from within the app. When it finishes you can tap «Open» to go straight into the new version.",
+    "pt": "Novo botao «Instalar de ficheiro»: entra nos ficheiros (por exemplo o USB), escolhe o APK transferido e instala a partir da propria app. No fim podes tocar em «Abrir» e entra direto na versao nova.",
+    "zh": "新增「从文件安装」按钮:进入文件(例如U盘),选择已下载的APK,直接在应用内安装。完成后可点击「打开」直接进入新版本。"
   }
 }
