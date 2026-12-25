@@ -73,6 +73,13 @@ object Updater {
         }
     } catch (e: Exception) { null }
 
+    /** Copia a la caché un APK elegido por el usuario en el explorador. Devuelve el fichero, o null. */
+    fun copiarApk(ctx: Context, uri: Uri): File? = try {
+        val f = File(ctx.cacheDir, "update.apk")
+        ctx.contentResolver.openInputStream(uri)!!.use { inp -> f.outputStream().use { out -> inp.copyTo(out, 65536) } }
+        f
+    } catch (e: Exception) { null }
+
     /** Descarga el APK en la carpeta elegida (USB). Devuelve KB escritos, o 0 si falla. */
     fun descargarAUsb(ctx: Context, tree: Uri, url: String, nombre: String): Long = try {
         val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
@@ -145,6 +152,21 @@ internal fun TarjetaActualizacion() {
         }
     }
 
+    // Selector de archivos: elegir un APK del explorador e instalarlo (sin pasar por el navegador).
+    val pickApk = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        ocupado = true; aviso = ""
+        scope.launch {
+            val f = withContext(Dispatchers.IO) { Updater.copiarApk(ctx, uri) }
+            ocupado = false
+            when {
+                f == null -> aviso = I18n.t("up_err")
+                !Updater.puedeInstalar(ctx) -> { aviso = I18n.t("up_perm"); Updater.pedirPermisoInstalar(ctx) }
+                else -> Updater.lanzarInstalador(ctx, f)
+            }
+        }
+    }
+
     Tarjeta {
         Etiq(I18n.t("up_title"))
         Text(I18n.t("up_actual", nombreInst), color = Muted, fontSize = 12.sp)
@@ -197,5 +219,7 @@ internal fun TarjetaActualizacion() {
                 fase = 2
             }
         }
+        Spacer(Modifier.height(6.dp))
+        Boton(I18n.t("up_archivo"), Modifier.fillMaxWidth()) { pickApk.launch(arrayOf("*/*")) }
     }
 }

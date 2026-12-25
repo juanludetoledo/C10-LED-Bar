@@ -156,6 +156,7 @@ object I18n {
         "up_title" to arrayOf("Actualización de la app", "App update", "Atualização da app", "应用更新"),
         "up_actual" to arrayOf("Versión instalada: {0}", "Installed version: {0}", "Versão instalada: {0}", "已安装版本:{0}"),
         "up_buscar" to arrayOf("Buscar actualización", "Check for update", "Procurar atualização", "检查更新"),
+        "up_archivo" to arrayOf("Instalar desde archivo", "Install from file", "Instalar de ficheiro", "从文件安装"),
         "up_comprobando" to arrayOf("Comprobando…", "Checking…", "A procurar…", "正在检查…"),
         "up_bajando" to arrayOf("Descargando…", "Downloading…", "A descarregar…", "正在下载…"),
         "up_aldia" to arrayOf("Ya tienes la última versión.", "You already have the latest version.", "Já tens a versão mais recente.", "您已是最新版本。"),
