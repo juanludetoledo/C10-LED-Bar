@@ -1,0 +1,11 @@
+{
+  "codigo": 66,
+  "version": "V23",
+  "apk": "https://github.com/juanludetoledo/C10-LED-Bar/releases/download/v23/C10-LED-Control-V23-release.apk",
+  "notas": {
+    "es": "Nuevo apartado para actualizar la app desde dentro: en el móvil se instala directamente dando permiso; en el coche la descargas al USB y la abres con el explorador de archivos.",
+    "en": "New section to update the app from inside it: on the phone it installs directly with permission; in the car you download it to a USB stick and open it with the file manager.",
+    "pt": "Nova secção para atualizar a app a partir de dentro: no telemóvel instala diretamente com permissão; no carro descarregas para um USB e abres com o gestor de ficheiros.",
+    "zh": "新增应用内更新功能:在手机上授予权限即可直接安装;在车机上下载到U盘,用文件管理器打开安装。"
+  }
+}

@@ -696,7 +696,7 @@ fun C10App(ble: BleController) {
                             Text("Creado por Juanlu", color = Muted, fontSize = 12.sp)
                             Text("#juanludetoledo", color = Acento, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.height(6.dp))
-                            Text("Versión 22", color = Txt, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
+                            Text("Versión 23", color = Txt, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
                             Spacer(Modifier.height(4.dp))
                             Text("Proyecto independiente", color = Muted, fontSize = 11.sp)
                             Spacer(Modifier.height(10.dp))
@@ -710,6 +710,8 @@ fun C10App(ble: BleController) {
                                 try { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://paypal.me/Juanludetoledo")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { }
                             }
                         }
+                        Spacer(Modifier.height(12.dp))
+                        TarjetaActualizacion()
                         Spacer(Modifier.height(12.dp))
                         Tarjeta {
                             Etiq(t("sy_fw"))
