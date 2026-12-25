@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -67,7 +68,7 @@ object Updater {
         c.instanceFollowRedirects = true; c.connectTimeout = 15000; c.readTimeout = 60000
         c.connect()
         if (c.responseCode != 200) { c.disconnect(); null } else {
-            c.inputStream.use { inp -> f.outputStream.use { out -> inp.copyTo(out, 65536) } }
+            c.inputStream.use { inp -> f.outputStream().use { out -> inp.copyTo(out, 65536) } }
             c.disconnect(); f
         }
     } catch (e: Exception) { null }
