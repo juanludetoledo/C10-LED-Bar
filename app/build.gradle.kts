@@ -17,7 +17,7 @@ android {
         minSdk = 26
         targetSdk = 34
         versionCode = 67
-        versionName = "3.3.0-V24"
+        versionName = "3.3.1-V24"
     }
 
     // La clave de firma NO esta en este repositorio. La APK oficial se firma aparte y se publica en Releases.

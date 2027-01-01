@@ -72,11 +72,19 @@ class BleController(private val ctx: Context) {
     private var ronda = 0          // cada fase (directo/escaneo/enganche) invalida los temporizadores de la anterior
     private var usuarioDesconecta = false
 
+    // Vigilancia para el coche: la app puede abrirse (por una automatizacion) antes de que
+    // el ESP32 termine la bienvenida y empiece a anunciar. Estos controles reconectan solos.
+    private var primerPlano = true
+    private var yaArranco = false
+    @Volatile private var ultimaRespuesta = 0L   // millis del ultimo dato recibido de la centralita
+
     private companion object {
         const val MAX_INTENTOS = 3
         const val TIEMPO_DIRECTO_MS = 6_000L     // conexion directa a la ultima centralita conocida
         const val TIEMPO_ESCANEO_MS = 8_000L
         const val TIEMPO_CONEXION_MS = 8_000L    // desde que se encuentra hasta tener servicios
+        const val REINTENTO_LENTO_MS = 6_000L    // en primer plano: reintentar aunque aun no anuncie (bienvenida)
+        const val VIGILA_VIVO_MS = 3_000L        // al volver: si el enlace no responde en este tiempo, reconecta
         const val NOMBRE_BLE = "JUANLU_C10LED_BLE"
         const val CLAVE_DIR = "ultima_centralita"
     }
@@ -196,6 +204,17 @@ class BleController(private val ctx: Context) {
             conn = Conn.DESCONECTADO
             estado = null
             if (mensaje.isEmpty()) mensaje = "m_notfound"
+            // En primer plano no nos rendimos del todo: el coche puede estar todavia en la
+            // bienvenida (aun no anuncia por BLE). Reintentamos despacio y conectara solo.
+            if (primerPlano && !usuarioDesconecta) {
+                val s2 = sesion
+                main.postDelayed({
+                    if (s2 == sesion && conn == Conn.DESCONECTADO && !usuarioDesconecta && primerPlano) {
+                        intento = 1
+                        empezarIntento(s2)
+                    }
+                }, REINTENTO_LENTO_MS)
+            }
         }
     }
 
@@ -377,6 +396,7 @@ class BleController(private val ctx: Context) {
     }
 
     private fun actualizarEstado(v: ByteArray?) {
+        ultimaRespuesta = android.os.SystemClock.elapsedRealtime()
         val txt = v?.toString(Charsets.UTF_8)?.trim() ?: return
         val e = EstadoC.parse(txt)
         main.post {
@@ -388,12 +408,14 @@ class BleController(private val ctx: Context) {
     }
 
     private fun actualizarVivo(v: ByteArray?) {
+        ultimaRespuesta = android.os.SystemClock.elapsedRealtime()
         if (v == null || v.size < 34) return
         val a = IntArray(34) { v[it].toInt() and 0xFF }
         main.post { vivo = a }
     }
 
     private fun actualizarMedidor(v: ByteArray?) {
+        ultimaRespuesta = android.os.SystemClock.elapsedRealtime()
         val n = v?.toString(Charsets.UTF_8)?.trim()?.toIntOrNull() ?: return
         main.post { medidor = n }
     }
@@ -449,6 +471,45 @@ class BleController(private val ctx: Context) {
         estado = null
         cola.clear(); escribiendo = false
     }
+
+    /** La app vuelve a primer plano (p. ej. la abre la automatizacion del coche). */
+    fun alVolverPrimerPlano() {
+        primerPlano = true
+        // El primer arranque lo gestiona la UI (permisos + primera conexion): no lo tocamos.
+        if (!yaArranco) { yaArranco = true; return }
+        if (usuarioDesconecta) return
+        when (conn) {
+            Conn.DESCONECTADO -> conectar()
+            Conn.CONECTADO -> {
+                // Comprueba que el enlace sigue vivo: pide el estado y, si no llega nada
+                // nuevo a tiempo, da la conexion por muerta y reconecta (sin cerrar la app).
+                val g = gatt ?: run { reconexionLimpia(); return }
+                val marca = ultimaRespuesta
+                leerEstado(g)
+                val s = sesion
+                main.postDelayed({
+                    if (!usuarioDesconecta && s == sesion && conn == Conn.CONECTADO && ultimaRespuesta == marca)
+                        reconexionLimpia()
+                }, VIGILA_VIVO_MS)
+            }
+            else -> { /* CONECTANDO / BUSCANDO: ya hay un intento en curso */ }
+        }
+    }
+
+    /** La app pasa a segundo plano: dejamos de reintentar en bucle (ahorro de bateria). */
+    fun alIrSegundoPlano() { primerPlano = false }
+
+    /** Cierra el GATT actual y vuelve a conectar desde cero, sin intervencion del usuario. */
+    private fun reconexionLimpia() {
+        if (usuarioDesconecta) return
+        sesion++
+        val s = sesion
+        cerrarGatt()
+        conn = Conn.DESCONECTADO
+        estado = null
+        intento = 1
+        main.postDelayed({ if (s == sesion && conn == Conn.DESCONECTADO && !usuarioDesconecta) empezarIntento(s) }, 300)
+    }
 }
 
 class MainActivity : ComponentActivity() {
@@ -476,6 +537,18 @@ class MainActivity : ComponentActivity() {
         ble = BleController(applicationContext)
         Auto.programar(applicationContext)     // alarmas y vigilancia en segundo plano (mejor esfuerzo)
         setContent { C10App(ble) }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Al volver a primer plano (incluida la automatizacion que abre la app al subir al coche)
+        // revisamos la conexion: si el ESP32 aun arrancaba, reconecta solo sin cerrar la app.
+        if (::ble.isInitialized) ble.alVolverPrimerPlano()
+    }
+
+    override fun onStop() {
+        if (::ble.isInitialized) ble.alIrSegundoPlano()
+        super.onStop()
     }
 
     override fun onDestroy() {

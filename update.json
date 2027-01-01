@@ -3,9 +3,9 @@
   "version": "V24",
   "apk": "https://github.com/juanludetoledo/C10-LED-Bar/releases/download/v24/C10-LED-Control-V24-release.apk",
   "notas": {
-    "es": "Nuevo boton «Instalar desde archivo»: entra en los ficheros (por ejemplo el USB), elige el APK descargado y se instala desde la propia app. Al terminar puedes darle a «Abrir» y entra directo en la version nueva.",
-    "en": "New «Install from file» button: browse the files (for example the USB stick), pick the downloaded APK and install it from within the app. When it finishes you can tap «Open» to go straight into the new version.",
-    "pt": "Novo botao «Instalar de ficheiro»: entra nos ficheiros (por exemplo o USB), escolhe o APK transferido e instala a partir da propria app. No fim podes tocar em «Abrir» e entra direto na versao nova.",
-    "zh": "新增「从文件安装」按钮:进入文件(例如U盘),选择已下载的APK,直接在应用内安装。完成后可点击「打开」直接进入新版本。"
+    "es": "Reconexión fiable en el coche: si la app se abre mientras la centralita aún arranca (bienvenida), sigue intentándolo y se conecta sola; y al volver a la app comprueba que el enlace sigue vivo en vez de quedarse en «conectado» sin funcionar.",
+    "en": "Reliable reconnection in the car: if the app opens while the controller is still starting up, it keeps trying and connects on its own; and when you return to the app it checks the link is alive instead of showing a stale \"connected\".",
+    "pt": "Reconexão fiável no carro: se a app abrir enquanto a central ainda arranca, continua a tentar e liga-se sozinha; e ao voltar à app verifica que a ligação está viva em vez de ficar em «ligado» sem funcionar.",
+    "zh": "车内可靠重连:如果应用在控制器仍在启动(欢迎动画)时打开,会持续尝试并自动连接;返回应用时会检查连接是否正常,而不是停留在无效的\"已连接\"状态。"
   }
 }
