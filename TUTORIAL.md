@@ -25,6 +25,13 @@
 
 ## 2. Piezas
 
+Así distingues las dos barras:
+
+| 1 · MY24-MY26 | 2 · MY27 |
+|---|---|
+| <img src="docs/tutorial/bar-stock.jpg" width="420" alt="Barra estrecha de origen"/> | <img src="docs/tutorial/bar-new.jpg" width="420" alt="Barra ancha nueva"/> |
+| De origen en MY24 a MY26: barra **estrecha**, 4 soportes. Se quita. | La que hay que comprar: barra **ancha**, original de China. Es la que ya trae el MY27. |
+
 <p align="center"><img src="docs/tutorial/parts.jpg" width="720" alt="Piezas"/></p>
 
 | Pieza | Detalle |

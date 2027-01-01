@@ -25,6 +25,13 @@
 
 ## 2. Parts
 
+How to tell the two bars apart:
+
+| 1 · MY24-MY26 | 2 · MY27 |
+|---|---|
+| <img src="docs/tutorial/bar-stock.jpg" width="420" alt="Narrow factory bar"/> | <img src="docs/tutorial/bar-new.jpg" width="420" alt="New wide bar"/> |
+| Factory bar on MY24 to MY26: **narrow**, 4 brackets. Remove it. | The one to buy: **wide** bar, original from China. It is the one the MY27 already comes with. |
+
 <p align="center"><img src="docs/tutorial/parts.jpg" width="720" alt="Parts"/></p>
 
 | Part | Details |

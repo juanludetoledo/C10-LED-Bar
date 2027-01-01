@@ -25,6 +25,13 @@
 
 ## 2. 零件
 
+如何区分两种灯条：
+
+| 1 · MY24-MY26 | 2 · MY27 |
+|---|---|
+| <img src="docs/tutorial/bar-stock.jpg" width="420" alt="原车窄灯条"/> | <img src="docs/tutorial/bar-new.jpg" width="420" alt="新的宽灯条"/> |
+| MY24 至 MY26 原车灯条：**窄**，4 个支架，需拆下。 | 需要购买的灯条：**宽**，中国原厂件，MY27 已标配。 |
+
 <p align="center"><img src="docs/tutorial/parts.jpg" width="720" alt="零件"/></p>
 
 | 零件 | 说明 |
