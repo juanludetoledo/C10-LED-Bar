@@ -47,30 +47,52 @@ object Updater {
         ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName ?: "?"
     } catch (e: Exception) { "?" }
 
+    /**
+     * Abre una URL siguiendo las redirecciones a mano (hasta 5). Necesario porque los
+     * APK de las releases de GitHub redirigen a otro servidor (objects.githubusercontent.com)
+     * y HttpURLConnection no siempre sigue ese salto entre dominios. Devuelve la conexion
+     * ya con respuesta 200, o lanza excepcion.
+     */
+    private fun abrir(url: String, lecturaMs: Int): HttpURLConnection {
+        var u = url
+        var saltos = 0
+        while (true) {
+            val c = URL(u).openConnection() as HttpURLConnection
+            c.instanceFollowRedirects = false
+            c.connectTimeout = 15000; c.readTimeout = lecturaMs
+            c.setRequestProperty("Accept", "*/*")
+            c.setRequestProperty("User-Agent", "C10LED")
+            c.connect()
+            val code = c.responseCode
+            if (code in 300..399 && saltos < 5) {
+                val loc = c.getHeaderField("Location")
+                c.disconnect()
+                if (loc.isNullOrBlank()) throw Exception("redireccion sin Location")
+                u = if (loc.startsWith("http")) loc else URL(URL(u), loc).toString()
+                saltos++
+                continue
+            }
+            if (code != 200) { c.disconnect(); throw Exception("HTTP $code") }
+            return c
+        }
+    }
+
     /** Descarga y parsea update.json. Devuelve null si no hay red o el formato falla. */
     fun comprobar(ctx: Context): Info? = try {
-        val c = URL(URL_UPD).openConnection() as HttpURLConnection
-        c.instanceFollowRedirects = true; c.connectTimeout = 15000; c.readTimeout = 20000
-        c.connect()
-        if (c.responseCode != 200) { c.disconnect(); null } else {
-            val txt = c.inputStream.bufferedReader().use { it.readText() }
-            c.disconnect()
-            val j = JSONObject(txt)
-            val notas = j.optJSONObject("notas")?.optString(I18n.codigo, "") ?: ""
-            Info(j.optInt("codigo", 0), j.optString("version", "?"), j.optString("apk", ""), notas)
-        }
+        val c = abrir(URL_UPD, 20000)
+        val txt = c.inputStream.bufferedReader().use { it.readText() }
+        c.disconnect()
+        val j = JSONObject(txt)
+        val notas = j.optJSONObject("notas")?.optString(I18n.codigo, "") ?: ""
+        Info(j.optInt("codigo", 0), j.optString("version", "?"), j.optString("apk", ""), notas)
     } catch (e: Exception) { null }
 
     /** Descarga el APK a la caché y devuelve el fichero, o null si falla. */
     fun descargarACache(ctx: Context, url: String): File? = try {
         val f = File(ctx.cacheDir, "update.apk")
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.instanceFollowRedirects = true; c.connectTimeout = 15000; c.readTimeout = 60000
-        c.connect()
-        if (c.responseCode != 200) { c.disconnect(); null } else {
-            c.inputStream.use { inp -> f.outputStream().use { out -> inp.copyTo(out, 65536) } }
-            c.disconnect(); f
-        }
+        val c = abrir(url, 60000)
+        c.inputStream.use { inp -> f.outputStream().use { out -> inp.copyTo(out, 65536) } }
+        c.disconnect(); f
     } catch (e: Exception) { null }
 
     /** Copia a la caché un APK elegido por el usuario en el explorador. Devuelve el fichero, o null. */
@@ -85,10 +107,7 @@ object Updater {
         val parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree))
         val doc = DocumentsContract.createDocument(ctx.contentResolver, parent, "application/vnd.android.package-archive", nombre)
             ?: throw Exception("no se pudo crear el fichero en el USB")
-        val c = URL(url).openConnection() as HttpURLConnection
-        c.instanceFollowRedirects = true; c.connectTimeout = 15000; c.readTimeout = 60000
-        c.connect()
-        if (c.responseCode != 200) throw Exception("HTTP " + c.responseCode)
+        val c = abrir(url, 60000)
         var n = 0L
         c.inputStream.use { inp ->
             ctx.contentResolver.openOutputStream(doc)!!.use { out ->
