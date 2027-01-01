@@ -54,7 +54,9 @@ Look at the connector from the front, **with the tab at the top**. 4 pins are us
 | 3 and 6 | — | Not used: insulate the ends |
 
 > [!IMPORTANT]
-> **Do not trust the colours, follow the pin number.** They change with the seller: the Amazon connector, for example, comes with 3 red and 3 black wires. It is listed as a Kia Sportage headlight connector; compare the photo with your connector before ordering.
+> **Pin 4 → CAN-L. Pin 5 → CAN-H.** If you swap them, the bar will not respond.
+>
+> **Do not trust the colours, follow the pin number.** The ones in the drawing are just the ones I used. They change with the seller: the Amazon connector, for example, comes with 3 red and 3 black wires. It is listed as a Kia Sportage headlight connector; compare the photo with your connector before ordering.
 
 ## 4. Bench wiring
 

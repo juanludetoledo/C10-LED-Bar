@@ -54,7 +54,9 @@ Veja a ficha de frente, **com a patilha para cima**. Usam-se 4 pinos:
 | 3 e 6 | — | Não se usam: isole as pontas |
 
 > [!IMPORTANT]
-> **Não confie nas cores, siga o número do pino.** Mudam consoante o vendedor: a ficha da Amazon, por exemplo, traz 3 cabos vermelhos e 3 pretos. É anunciada como ficha de faróis do Kia Sportage; antes de a pedir, compare a foto com a sua ficha.
+> **Pino 4 → CAN-L. Pino 5 → CAN-H.** Se os trocar, a barra não responde.
+>
+> **Não confie nas cores, siga o número do pino.** As do desenho são as que eu usei. Mudam consoante o vendedor: a ficha da Amazon, por exemplo, traz 3 cabos vermelhos e 3 pretos. É anunciada como ficha de faróis do Kia Sportage; antes de a pedir, compare a foto com a sua ficha.
 
 ## 4. Ligações na bancada
 

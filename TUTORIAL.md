@@ -54,7 +54,9 @@ Mira el conector de frente, **con la pestaña arriba**. Se usan 4 pines:
 | 3 y 6 | — | No se usan: aísla sus puntas |
 
 > [!IMPORTANT]
-> **No te fíes de los colores, guíate por el número de pin.** Cambian según el vendedor: el conector de Amazon, por ejemplo, trae 3 cables rojos y 3 negros. Se anuncia como conector de faros de Kia Sportage; antes de pedirlo, compara la foto con tu conector.
+> **Pin 4 → CAN-L. Pin 5 → CAN-H.** Si los cruzas, la barra no responde.
+>
+> **No te fíes de los colores, guíate por el número de pin.** Los del dibujo son los que usé yo. Cambian según el vendedor: el conector de Amazon, por ejemplo, trae 3 cables rojos y 3 negros. Se anuncia como conector de faros de Kia Sportage; antes de pedirlo, compara la foto con tu conector.
 
 ## 4. Cableado en la mesa
 
