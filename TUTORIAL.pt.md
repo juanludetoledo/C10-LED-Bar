@@ -107,7 +107,7 @@ Veja a ficha de frente, **com a patilha para cima**. Usam-se 4 pinos:
 1. **Desligue o carro.**
 2. Retire os 4 parafusos superiores, tire a barra original e coloque a nova.
 3. Localize o fusível **FF41** e confirme com o multímetro que dá 12 V ao abrir a porta.
-4. Tire o FF41 e ponha-o **em baixo** no porta-fusíveis; o fusível novo de **10 A, em cima**. Encaixe-o no lugar do FF41.
+4. Tire o FF41 original, que é de **5 A**, e ponha-o **em baixo** no porta-fusíveis; o fusível novo de **10 A, em cima**. Encaixe-o no lugar do FF41.
 5. Vermelho ao porta-fusíveis e preto a uma porca do chassis.
 6. Passe o cabo pela frente com abraçadeiras e ligue a barra ao **seu** cabo.
 7. Fixe a caixa junto aos fusíveis, longe de peças quentes ou móveis.

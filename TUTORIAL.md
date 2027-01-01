@@ -107,7 +107,7 @@ Mira el conector de frente, **con la pestaña arriba**. Se usan 4 pines:
 1. **Apaga el coche.**
 2. Quita los 4 tornillos superiores, saca la barra original y coloca la nueva.
 3. Localiza el fusible **FF41** y comprueba con el multímetro que da 12 V al abrir la puerta.
-4. Saca el FF41 y ponlo **abajo** en el portafusibles; el fusible nuevo de **10 A, arriba**. Enchúfalo en el hueco del FF41.
+4. Saca el FF41 original, que es de **5 A**, y ponlo **abajo** en el portafusibles; el fusible nuevo de **10 A, arriba**. Enchúfalo en el hueco del FF41.
 5. Rojo al portafusibles y negro a una tuerca del chasis.
 6. Pasa el cable por el morro con bridas y conecta la barra a **tu** cable.
 7. Sujeta la caja junto a los fusibles, lejos de piezas calientes o móviles.

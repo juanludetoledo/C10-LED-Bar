@@ -107,7 +107,7 @@ Look at the connector from the front, **with the tab at the top**. 4 pins are us
 1. **Switch the car off.**
 2. Remove the 4 upper screws, take out the original bar and fit the new one.
 3. Find fuse **FF41** and check with a multimeter that it gives 12 V when the door opens.
-4. Take out FF41 and put it at the **bottom** of the fuse tap; the new **10 A fuse goes on top**. Plug it into the FF41 slot.
+4. Take out the original FF41, which is a **5 A** fuse, and put it at the **bottom** of the fuse tap; the new **10 A fuse goes on top**. Plug it into the FF41 slot.
 5. Red to the fuse tap and black to a chassis nut.
 6. Run the cable through the front with zip ties and plug the bar into **your** cable.
 7. Fix the box next to the fuses, away from hot or moving parts.
