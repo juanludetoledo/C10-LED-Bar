@@ -4,6 +4,8 @@
 
 **C10 LED Control** 是用于控制 **零跑 C10（Leapmotor C10）** 前部 LED 灯条的 App，由 **[juanludetoledo](https://github.com/juanludetoledo)** 开发（[juanludetoledo/C10-LED-Bar](https://github.com/juanludetoledo/C10-LED-Bar)）。
 
+🛠 **想自己安装？** 请看[图文分步教程](TUTORIAL.zh.md)。
+
 > [!IMPORTANT]
 > **全部免费**：App、固件和硬件安装手册都免费。如果你喜欢这个项目并想支持它，欢迎在 **[Ko-fi](https://ko-fi.com/juanludetoledo)** / **[PayPal](https://paypal.me/Juanludetoledo)** 请我喝杯咖啡。
 

@@ -4,6 +4,8 @@
 
 Guide to **C10 LED Control**, the app that drives the front LED bar of the **Leapmotor C10**, developed by **[juanludetoledo](https://github.com/juanludetoledo)** ([juanludetoledo/C10-LED-Bar](https://github.com/juanludetoledo/C10-LED-Bar)).
 
+🛠 **Want to build it yourself?** Follow the [illustrated step-by-step tutorial](TUTORIAL.en.md).
+
 > [!IMPORTANT]
 > **Everything is free**: the app, the firmware and the hardware assembly manual. If you like the project and want to support it, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/juanludetoledo)** / **[PayPal](https://paypal.me/Juanludetoledo)**.
 

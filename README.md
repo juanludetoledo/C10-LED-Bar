@@ -12,7 +12,9 @@
 <p align="center">
   <a href="https://github.com/juanludetoledo/C10-LED-Bar/releases"><b>⬇ Download APK (Releases)</b></a> ·
   <a href="https://github.com/juanludetoledo/C10-LED-Bar/issues"><b>🐞 Report an Issue (GitHub Issues)</b></a> ·
+  <a href="TUTORIAL.en.md"><b>🛠 Build tutorial</b></a> ·
   <a href="https://t.me/juanludetoledo"><b>💬 Telegram</b></a> ·
+  <a href="https://t.me/GRUPO_LEAPMOTOR_C10_SPAIN"><b>👥 C10 group</b></a> ·
   <a href="https://www.alibaba.com/x/1lBZ7u1?ck=pdp"><b>🛒 Buy the LED bar</b></a> ·
   <a href="https://ko-fi.com/juanludetoledo"><b>☕ Ko-fi</b></a> ·
   <a href="https://paypal.me/Juanludetoledo"><b>💶 PayPal</b></a>
@@ -33,7 +35,7 @@
 **C10 LED Control** is the companion app for the **C10 LED** controller: an ESP32-S3 board that drives the **34-channel front LED bar** of the **Leapmotor C10** over the car's CAN bus. The app talks to the controller over **Bluetooth (BLE)** — switch the bar on and off, set the brightness, run light shows and design your own animations channel by channel.
 
 > [!IMPORTANT]
-> **Free to use:** the app, the manuals and the hardware assembly guide are free and public. The firmware is flashed with the **Windows installer** and needs a **free key** — ask for it on **[Telegram @juanludetoledo](https://t.me/juanludetoledo)**.
+> **Free to use:** the app, the manuals and the hardware assembly guide are free and public. The firmware is flashed with the **Windows installer** and needs a **key, free for the [C10 Telegram group](https://t.me/GRUPO_LEAPMOTOR_C10_SPAIN)** — ask **[@juanludetoledo](https://t.me/juanludetoledo)** for it.
 > If you like the project and want to support it, you can buy me a coffee on **[Ko-fi](https://ko-fi.com/juanludetoledo)** / **[PayPal](https://paypal.me/Juanludetoledo)**.
 
 ### Main Features
@@ -52,7 +54,21 @@
 
 ---
 
-## Build the Hardware
+## Build It Yourself
+
+**Full illustrated tutorial**, from the parts to the bar running in the car:
+
+- 🇪🇸 **Español:** [TUTORIAL.md](TUTORIAL.md)
+- 🇬🇧🇺🇸 **English:** [TUTORIAL.en.md](TUTORIAL.en.md)
+- 🇵🇹🇧🇷 **Português:** [TUTORIAL.pt.md](TUTORIAL.pt.md)
+- 🇨🇳 **中文:** [TUTORIAL.zh.md](TUTORIAL.zh.md)
+
+| Your C10 | What to do |
+|---|---|
+| **MY24, MY25, MY26** (2024-2026) | This project is for you: swap the narrow bar for the new one and build the controller and cable |
+| **MY27** (2027) | The bar already lights up from the factory. Only if you want to use this app, replace its cable with the one from this controller |
+
+## Hardware Assembly Manual (PDF)
 
 Step-by-step assembly manual (parts list, wiring diagram, connection tables, fitting in the car and troubleshooting):
 
@@ -61,7 +77,7 @@ Step-by-step assembly manual (parts list, wiring diagram, connection tables, fit
 - 🇵🇹🇧🇷 **Português:** [C10_LED_BAR_Manual_montagem_PT.pdf](docs/hardware/C10_LED_BAR_Manual_montagem_PT.pdf)
 - 🇨🇳 **中文:** [C10_LED_BAR_Assembly_manual_ZH.pdf](docs/hardware/C10_LED_BAR_Assembly_manual_ZH.pdf)
 
-🛒 **Where to buy the LED bar:** [Alibaba](https://www.alibaba.com/x/1lBZ7u1?ck=pdp) — **ask the seller to send the bar's connector too** (6-pin connector, 4 used: **pin 1** +12 V and **pin 2** GND to the fuse tap and ground; **pin 5** CAN-H and **pin 4** CAN-L to the SN65HVD230 CAN transceiver). Wire colours can vary by seller — always follow the pin number. Full pinout with photo on **page 4** of the assembly manual.
+🛒 **Where to buy the LED bar:** [Alibaba](https://www.alibaba.com/x/1lBZ7u1?ck=pdp) — **ask the seller to send the bar's connector too** (6-pin connector, 4 used: **pin 1** +12 V and **pin 2** GND to the fuse tap and ground; **pin 5** CAN-H and **pin 4** CAN-L to the SN65HVD230 CAN transceiver). Wire colours can vary by seller — always follow the pin number. Full pinout with photo on **page 4** of the assembly manual. The connector is also sold separately on [Amazon](https://amzn.eu/d/0do1MkeU) (**PB625-06027**).
 
 🔧 **Fitting the bar:** remove the 4 upper screws, take out the original bar and fit the new one. The new bar is not plugged into the car's harness: its connector goes to the C10 LED controller.
 
