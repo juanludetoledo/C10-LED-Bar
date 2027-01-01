@@ -1,7 +1,7 @@
 {
   "codigo": 68,
   "version": "V25",
-  "apk": "https://github.com/juanludetoledo/C10-LED-Bar/releases/download/v25/C10-LED-Control-V25-release.apk",
+  "apk": "https://raw.githubusercontent.com/juanludetoledo/C10-LED-Bar/main/apk/C10-LED-Control-V25-release.apk",
   "notas": {
     "es": "Reconexión fiable en el coche: al subir, la app reintenta durante la bienvenida y se conecta sola; si se quedaba en «conectado» sin funcionar, ahora lo detecta y reconecta sin cerrarla. Además, avisa sola cuando hay una versión nueva al abrir la app.",
     "en": "Reliable reconnection in the car: when you get in, the app keeps trying during the welcome and connects on its own; if it used to stay on a dead \"connected\", it now detects it and reconnects without closing. It also checks for updates on its own when you open the app.",
