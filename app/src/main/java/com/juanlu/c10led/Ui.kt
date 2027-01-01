@@ -116,6 +116,7 @@ fun C10App(ble: BleController) {
         )
     }
 
+    val scope = rememberCoroutineScope()
     // Aviso automatico de actualizacion: al abrir la app se comprueba en segundo plano.
     var updInfo by remember { mutableStateOf<Updater.Info?>(null) }
     var updOcupado by remember { mutableStateOf(false) }
@@ -182,7 +183,6 @@ fun C10App(ble: BleController) {
     var tecnica by rememberSaveable { mutableStateOf(false) }
     var abrirConst by rememberSaveable { mutableStateOf(false) }
     var avisoReinicio by remember { mutableStateOf("") }
-    val scope = rememberCoroutineScope()
     var toques by remember { mutableStateOf(listOf<Long>()) }
 
     // ---- Programacion (por movil) ----
