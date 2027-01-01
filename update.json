@@ -1,11 +1,11 @@
 {
-  "codigo": 67,
-  "version": "V24",
-  "apk": "https://github.com/juanludetoledo/C10-LED-Bar/releases/download/v24/C10-LED-Control-V24-release.apk",
+  "codigo": 68,
+  "version": "V25",
+  "apk": "https://github.com/juanludetoledo/C10-LED-Bar/releases/download/v25/C10-LED-Control-V25-release.apk",
   "notas": {
-    "es": "Reconexión fiable en el coche: si la app se abre mientras la centralita aún arranca (bienvenida), sigue intentándolo y se conecta sola; y al volver a la app comprueba que el enlace sigue vivo en vez de quedarse en «conectado» sin funcionar.",
-    "en": "Reliable reconnection in the car: if the app opens while the controller is still starting up, it keeps trying and connects on its own; and when you return to the app it checks the link is alive instead of showing a stale \"connected\".",
-    "pt": "Reconexão fiável no carro: se a app abrir enquanto a central ainda arranca, continua a tentar e liga-se sozinha; e ao voltar à app verifica que a ligação está viva em vez de ficar em «ligado» sem funcionar.",
-    "zh": "车内可靠重连:如果应用在控制器仍在启动(欢迎动画)时打开,会持续尝试并自动连接;返回应用时会检查连接是否正常,而不是停留在无效的\"已连接\"状态。"
+    "es": "Reconexión fiable en el coche: al subir, la app reintenta durante la bienvenida y se conecta sola; si se quedaba en «conectado» sin funcionar, ahora lo detecta y reconecta sin cerrarla. Además, avisa sola cuando hay una versión nueva al abrir la app.",
+    "en": "Reliable reconnection in the car: when you get in, the app keeps trying during the welcome and connects on its own; if it used to stay on a dead \"connected\", it now detects it and reconnects without closing. It also checks for updates on its own when you open the app.",
+    "pt": "Reconexão fiável no carro: ao entrar, a app continua a tentar durante o arranque e liga-se sozinha; se ficava em «ligado» sem funcionar, agora deteta e reconecta sem fechar. Além disso, avisa sozinha quando há uma nova versão ao abrir a app.",
+    "zh": "车内可靠重连:上车后应用会在欢迎动画期间持续尝试并自动连接;若之前停留在无效的\"已连接\",现在会检测到并自动重连,无需关闭。此外,打开应用时会自动检查更新。"
   }
 }

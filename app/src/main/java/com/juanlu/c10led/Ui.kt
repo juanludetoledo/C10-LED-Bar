@@ -53,8 +53,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.pow
 import kotlin.math.roundToInt
 
@@ -110,6 +112,63 @@ fun C10App(ble: BleController) {
             },
             confirmButton = {
                 TextButton(onClick = { I18n.poner(ctx, I18n.idiomaDispositivo()); pedirIdioma = false }) { Text(t("idi_device")) }
+            }
+        )
+    }
+
+    // Aviso automatico de actualizacion: al abrir la app se comprueba en segundo plano.
+    var updInfo by remember { mutableStateOf<Updater.Info?>(null) }
+    var updOcupado by remember { mutableStateOf(false) }
+    var updAviso by remember { mutableStateOf("") }
+    var updVisto by rememberSaveable { mutableStateOf(false) }
+    val updVerInst = remember { Updater.versionInstalada(ctx) }
+    val updUsb = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
+        val i = updInfo
+        if (tree == null || i == null) return@rememberLauncherForActivityResult
+        updOcupado = true; updAviso = ""
+        scope.launch {
+            try { ctx.contentResolver.takePersistableUriPermission(tree,
+                Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) } catch (e: Exception) {}
+            val nombre = "C10-LED-Control-" + i.version + ".apk"
+            val kb = withContext(Dispatchers.IO) { Updater.descargarAUsb(ctx, tree, i.apk, nombre) }
+            updOcupado = false
+            updAviso = if (kb > 0) t("up_usb_ok", nombre) else t("up_err")
+        }
+    }
+    LaunchedEffect(Unit) {
+        val r = withContext(Dispatchers.IO) { Updater.comprobar(ctx) }
+        if (r != null && r.codigo > updVerInst && !updVisto) updInfo = r
+    }
+    updInfo?.let { i ->
+        AlertDialog(
+            onDismissRequest = { if (!updOcupado) { updInfo = null; updVisto = true } },
+            title = { Text(t("up_new_title")) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(t("up_hay", i.version), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    if (i.notas.isNotBlank()) Text(i.notas, fontSize = 13.sp)
+                    Text(t("up_elige"), fontSize = 12.sp, color = Muted)
+                    if (updOcupado) Text(t("up_bajando"), fontSize = 13.sp, color = Acento)
+                    if (updAviso.isNotBlank()) Text(updAviso, fontSize = 12.sp, color = Acento)
+                    Spacer(Modifier.height(2.dp))
+                    Boton(t("up_instalar"), Modifier.fillMaxWidth(), principal = true) {
+                        updOcupado = true; updAviso = ""
+                        scope.launch {
+                            val f = withContext(Dispatchers.IO) { Updater.descargarACache(ctx, i.apk) }
+                            updOcupado = false
+                            when {
+                                f == null -> updAviso = t("up_err")
+                                !Updater.puedeInstalar(ctx) -> { updAviso = t("up_perm"); Updater.pedirPermisoInstalar(ctx) }
+                                else -> Updater.lanzarInstalador(ctx, f)
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Boton(t("up_usb"), Modifier.fillMaxWidth()) { updUsb.launch(null) }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { if (!updOcupado) { updInfo = null; updVisto = true } }) { Text(t("back")) }
             }
         )
     }
@@ -696,7 +755,7 @@ fun C10App(ble: BleController) {
                             Text("Creado por Juanlu", color = Muted, fontSize = 12.sp)
                             Text("#juanludetoledo", color = Acento, fontSize = 17.sp, fontWeight = FontWeight.Bold)
                             Spacer(Modifier.height(6.dp))
-                            Text("Versión 24", color = Txt, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
+                            Text("Versión 25", color = Txt, fontSize = 15.sp, fontWeight = FontWeight.ExtraBold)
                             Spacer(Modifier.height(4.dp))
                             Text("Proyecto independiente", color = Muted, fontSize = 11.sp)
                             Spacer(Modifier.height(10.dp))

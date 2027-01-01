@@ -154,6 +154,7 @@ object I18n {
         "off_turn" to arrayOf("APAGAR Y RECORDAR", "TURN OFF AND REMEMBER", "DESLIGAR E LEMBRAR", "关闭并记住"),
         "sy_info" to arrayOf("Información", "Information", "Informação", "信息"),
         "up_title" to arrayOf("Actualización de la app", "App update", "Atualização da app", "应用更新"),
+        "up_new_title" to arrayOf("Actualización disponible", "Update available", "Atualização disponível", "有可用更新"),
         "up_actual" to arrayOf("Versión instalada: {0}", "Installed version: {0}", "Versão instalada: {0}", "已安装版本:{0}"),
         "up_buscar" to arrayOf("Buscar actualización", "Check for update", "Procurar atualização", "检查更新"),
         "up_archivo" to arrayOf("Instalar desde archivo", "Install from file", "Instalar de ficheiro", "从文件安装"),
